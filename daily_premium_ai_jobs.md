@@ -1,7 +1,7 @@
 # 🎯 Daily Premium AI Jobs Report
 
-**Scan Date:** Saturday, November 28, 2026 at 04:06 AM IST  
-**Total Listings:** 97  
+**Scan Date:** Sunday, November 29, 2026 at 03:10 AM IST  
+**Total Listings:** 95  
 **Target Roles:** GenAI Developer · Applied AI Engineer · RAG Architect  
 **Locations:** Mumbai · Bengaluru · Remote (India)  
 **Experience:** 7–9 years max (Strictly excludes 10+ YOE) · ₹50 LPA+ target  
@@ -14,7 +14,7 @@
 |--------|-----------|
 | Greenhouse | 72 |
 | Lever | 3 |
-| LinkedIn | 22 |
+| LinkedIn | 20 |
 
 ## ⭐ Top Picks (highest relevance)
 
@@ -33,22 +33,15 @@
 - **Source:** LinkedIn
 - 🔗 **[Apply Now](https://in.linkedin.com/jobs/view/generative-ai-architect-data-architect-at-tata-consultancy-services-4495073628)**
 
-### 3. Senior ML Engineer (NLP/GenAI)
-- **Company:** Vestas
-- **Location:** Chennai, Tamil Nadu, India
-- **Compensation:** Not disclosed
-- **Source:** LinkedIn
-- 🔗 **[Apply Now](https://in.linkedin.com/jobs/view/senior-ml-engineer-nlp-genai-at-vestas-4493821606)**
-
-### 4. Lead Solutions Architect - Generative AI (EMEA Emerging DNB)
+### 3. Lead Solutions Architect - Generative AI (EMEA Emerging DNB)
 - **Company:** Databricks
-- **Location:** Remote - Germany
+- **Location:** Remote - Sweden
 - **Compensation:** Not disclosed
 - **Source:** Greenhouse
 - **Posted:** 2026-11-19
-- 🔗 **[Apply Now](https://databricks.com/company/careers/open-positions/job?gh_jid=8892971002)**
+- 🔗 **[Apply Now](https://databricks.com/company/careers/open-positions/job?gh_jid=8892968002)**
 
-### 5. Senior Software Engineer, backend (Online Storage)
+### 4. Senior Software Engineer, backend (Online Storage)
 - **Company:** Affirm
 - **Location:** Remote Canada
 - **Compensation:** Not disclosed
@@ -56,19 +49,26 @@
 - **Posted:** 2026-10-30
 - 🔗 **[Apply Now](https://job-boards.greenhouse.io/affirm/jobs/8009368003)**
 
-### 6. Generative AI Engineer (3-6 Years)
-- **Company:** KPMG India
-- **Location:** New Delhi, Delhi, India
+### 5. AI Architect
+- **Company:** Greenway Health
+- **Location:** Bengaluru, Karnataka, India
 - **Compensation:** Not disclosed
 - **Source:** LinkedIn
-- 🔗 **[Apply Now](https://in.linkedin.com/jobs/view/generative-ai-engineer-3-6-years-at-kpmg-india-4485334391)**
+- 🔗 **[Apply Now](https://in.linkedin.com/jobs/view/ai-architect-at-greenway-health-4480326844)**
 
-### 7. Generative AI Engineer (6-10 Years)
+### 6. Generative AI Engineer (6-10 Years)
 - **Company:** KPMG India
 - **Location:** New Delhi, Delhi, India
 - **Compensation:** Not disclosed
 - **Source:** LinkedIn
 - 🔗 **[Apply Now](https://in.linkedin.com/jobs/view/generative-ai-engineer-6-10-years-at-kpmg-india-4485329863)**
+
+### 7. Generative AI Engineer (3-6 Years)
+- **Company:** KPMG India
+- **Location:** New Delhi, Delhi, India
+- **Compensation:** Not disclosed
+- **Source:** LinkedIn
+- 🔗 **[Apply Now](https://in.linkedin.com/jobs/view/generative-ai-engineer-3-6-years-at-kpmg-india-4485334391)**
 
 ### 8. Lead I - ML Engineering - AI Engineer
 - **Company:** UST
@@ -141,11 +141,11 @@
 |---|-------|---------|----------|--------------|--------|-------|
 | 1 | Applied AI Architect, Beneficial Deployment | Anthropic | Bangalore, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5486776008) |
 | 2 | Generative AI Architect / Data Architect | Tata Consultancy Services | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/generative-ai-architect-data-architect-at-tata-consultancy-services-4495073628) |
-| 3 | Senior ML Engineer (NLP/GenAI) | Vestas | Chennai, Tamil Nadu, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/senior-ml-engineer-nlp-genai-at-vestas-4493821606) |
-| 4 | Lead Solutions Architect - Generative AI (EME… | Databricks | Remote - Germany | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8892971002) |
-| 5 | Senior Software Engineer, backend (Online Sto… | Affirm | Remote Canada | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8009368003) |
-| 6 | Generative AI Engineer (3-6 Years) | KPMG India | New Delhi, Delhi, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/generative-ai-engineer-3-6-years-at-kpmg-india-4485334391) |
-| 7 | Generative AI Engineer (6-10 Years) | KPMG India | New Delhi, Delhi, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/generative-ai-engineer-6-10-years-at-kpmg-india-4485329863) |
+| 3 | Lead Solutions Architect - Generative AI (EME… | Databricks | Remote - Sweden | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8892968002) |
+| 4 | Senior Software Engineer, backend (Online Sto… | Affirm | Remote Canada | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8009368003) |
+| 5 | AI Architect | Greenway Health | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-architect-at-greenway-health-4480326844) |
+| 6 | Generative AI Engineer (6-10 Years) | KPMG India | New Delhi, Delhi, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/generative-ai-engineer-6-10-years-at-kpmg-india-4485329863) |
+| 7 | Generative AI Engineer (3-6 Years) | KPMG India | New Delhi, Delhi, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/generative-ai-engineer-3-6-years-at-kpmg-india-4485334391) |
 | 8 | Lead I - ML Engineering - AI Engineer | UST | Trivandrum, Kerala, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/lead-i-ml-engineering-ai-engineer-at-ust-4485820101) |
 | 9 | Staff+ Software Engineer, Inference Velocity | Anthropic | Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY | rs, l | Greenhouse | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5257650008) |
 | 10 | Principal Data Scientist, Detection | Cloudflare | Hybrid | $215,000 - $225,000. | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8175615?gh_jid=8175615) |
@@ -166,16 +166,16 @@
 | 25 | Staff Machine Learning Engineer | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8267151?gh_jid=8267151) |
 | 26 | Staff Machine Learning Engineer, Compliance A… | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8333165?gh_jid=8333165) |
 | 27 | Staff Machine Learning Engineer(Platform - Id… | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/7891045?gh_jid=7891045) |
-| 28 | Senior AI Engineer | Kraft Heinz | Bengaluru East, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/senior-ai-engineer-at-kraft-heinz-4486358863) |
-| 29 | Sr.AI Engineer | Ecolab | Bengaluru East, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/sr-ai-engineer-at-ecolab-4488152017) |
-| 30 | Senior AI Engineer | Ecolab | Bengaluru East, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/senior-ai-engineer-at-ecolab-4471606755) |
-| 31 | Machine Learning Engineer 2 | Twilio | Remote - US | $131,440 - $164,300 | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8240487) |
-| 32 | Machine Learning Engineer II (ROA + LTV ML) | Affirm | Remote Canada | $133,000 - $183,000 | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8033261003) |
-| 33 | Manager, Machine Learning Engineering | Affirm | Remote US | $230,000 - $290,000 | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8205742003) |
-| 34 | Quantitative Analytics Manager, Affirm Bank M… | Affirm | Remote US | $220,000 - $280,000 | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/7819441003) |
-| 35 | Sr. Solutions Architect - Retail, Travel & Ho… | Databricks | Atlanta, Georgia; Chicago, Illinois; Dallas, Texas; Phoenix, Arizona; Portland, Oregon; Remote - California; Remote - North Carolina; Seattle, Washington | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8221491002) |
-| 36 | Enterprise GTM Lead, Inference and Agentic AI | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/e5145511-6cbd-4168-a5ad-24bc925487db/apply) |
-| 37 | EY - GDS Consulting - AIA - AI Engineer- Seni… | EY | Trivandrum, Kerala, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ey-gds-consulting-aia-ai-engineer-senior-at-ey-4457748435) |
+| 28 | Lead Machine Learning Engineer | Uplers | Mumbai Metropolitan Region | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/lead-machine-learning-engineer-at-uplers-4495869682) |
+| 29 | Senior Machine Learning Engineer | PharmEasy | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/senior-machine-learning-engineer-at-pharmeasy-4494986979) |
+| 30 | Machine Learning Engineer 2 | Twilio | Remote - US | $131,440 - $164,300 | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8240487) |
+| 31 | Machine Learning Engineer II (ROA + LTV ML) | Affirm | Remote Canada | $133,000 - $183,000 | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8033261003) |
+| 32 | Manager, Machine Learning Engineering | Affirm | Remote US | $230,000 - $290,000 | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8205742003) |
+| 33 | Quantitative Analytics Manager, Affirm Bank M… | Affirm | Remote US | $220,000 - $280,000 | Greenhouse | [Apply](https://job-boards.greenhouse.io/affirm/jobs/7819441003) |
+| 34 | Sr. Solutions Architect - Retail, Travel & Ho… | Databricks | Atlanta, Georgia; Chicago, Illinois; Dallas, Texas; Phoenix, Arizona; Portland, Oregon; Remote - California; Remote - North Carolina; Seattle, Washington | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8221491002) |
+| 35 | Enterprise GTM Lead, Inference and Agentic AI | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/e5145511-6cbd-4168-a5ad-24bc925487db/apply) |
+| 36 | EY - GDS Consulting - AIA - AI Engineer- Seni… | EY | Trivandrum, Kerala, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ey-gds-consulting-aia-ai-engineer-senior-at-ey-4457748435) |
+| 37 | Principal AI Engineer | Bristol Myers Squibb | Hyderabad, Telangana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/principal-ai-engineer-at-bristol-myers-squibb-4488158082) |
 | 38 | Research Engineer, Machine Learning (RL Veloc… | Anthropic | Remote-Friendly (Travel-Required) | San Francisco, CA | New York City, NY | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5198108008) |
 | 39 | Member of Technical Staff - Workers AI Applie… | Cloudflare | Hybrid | $194,000 - $266,000 | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8043974?gh_jid=8043974) |
 | 40 | Principal Campaign Manager | Cloudflare | Distributed; Hybrid | $164,000 - $226,000. | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8227192?gh_jid=8227192) |
@@ -192,35 +192,35 @@
 | 51 | Machine Learning Engineer | Coinbase | Remote - India | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/7985187?gh_jid=7985187) |
 | 52 | Machine Learning Engineer, CX Intelligence | Coinbase | Remote - Brazil | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8031260?gh_jid=8031260) |
 | 53 | Staff Product Designer, Onchain Yield & Inves… | Coinbase | Remote - USA | rs, l | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8397873?gh_jid=8397873) |
-| 54 | AI engineer - Advisor | NTT DATA North America | Bangalore Urban, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-engineer-advisor-at-ntt-data-north-america-4479526831) |
-| 55 | Software Engineer III - Python Developer + Pr… | JPMorganChase | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/software-engineer-iii-python-developer-%2B-prompt-engineering-%2B-agentic-ai-%2B-aws-at-jpmorganchase-4495886659) |
-| 56 | AI Engineer 3 | Amadeus | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-engineer-3-at-amadeus-4495301081) |
-| 57 | AI Principal Technical Architect | R Systems | Noida, Uttar Pradesh, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-principal-technical-architect-at-r-systems-4493803046) |
-| 58 | AI Transformation Lead, Marketing | Stripe | San Francisco, New York, Seattle, Chicago, Atlanta, Remote in the US | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=8287910) |
-| 59 | Marketing Strategy & Operations Lead, Global … | Stripe | San Francisco, New York, Seattle, Chicago, Atlanta, Remote in the US | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=8384782) |
-| 60 | Policy Lead, AI Infrastructure | Stripe | US-Remote | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=8334556) |
-| 61 | Staff Product Manager, Sail Core | Stripe | New York, US - Remote (East Coast), Toronto | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=7913698) |
-| 62 | Manager/Sr. Manager, AI Forward Deployed Engi… | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002) |
-| 63 | Senior ML & AI Technical Solutions Engineer  | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002) |
-| 64 | Senior Software Engineer - Data + AI Observab… | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002) |
-| 65 | Solutions Architect - Communications, Media, … | Databricks | Remote - Colorado | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8569633002) |
-| 66 | Solutions Architect - Retail | Databricks | Chicago, Illinois; Florida; Northeast - United States; Remote - Georgia; Remote - Massachusetts; Remote - New York; Southeast - United States; Tennessee | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8893728002) |
-| 67 | Solutions Architect - Retail, Consumer Goods,… | Databricks | Central - United States; Northeast - United States; Remote - New York; Southeast - United States | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8615016002) |
-| 68 | Solutions Architect - Retail, Travel & Hospit… | Databricks | Atlanta, Georgia; Central - United States; Remote - North Carolina; West Coast - United States | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=6049142002) |
-| 69 | Sr. Forward Deployed Engineer (FDE) - Retail | Databricks | Remote - California | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8647677002) |
-| 70 | Sr. Software Engineer- Databricks AI | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8924868002) |
-| 71 | Senior Product Manager, Email Security | Cloudflare | Hybrid | Not disclosed | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8173954?gh_jid=8173954) |
-| 72 | Senior Software Engineer, AI & Infrastructure… | Cloudflare | Hybrid | Not disclosed | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8328562?gh_jid=8328562) |
-| 73 | Senior Engineering Manager, AI Foundations | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8275226?gh_jid=8275226) |
-| 74 | Senior Onchain Investigator | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8051513?gh_jid=8051513) |
-| 75 | Senior Software Engineer, Backend (Retail Spo… | Coinbase | Remote - Canada | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8243517?gh_jid=8243517) |
-| 76 | Senior Software Engineer- Blockchain Network | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8094196?gh_jid=8094196) |
-| 77 | Staff Software Engineer, AI Developer Product… | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8366842?gh_jid=8366842) |
-| 78 | Staff Software Engineer, Core AI Infrastructu… | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/7991691?gh_jid=7991691) |
-| 79 | Team Leader-LRM- Mumbai | Paytm | Mumbai, Maharashtra | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/825b704f-6933-4280-aa75-0f2095078077/apply) |
-| 80 | Engineer - Machine Learning | United Airlines India Knowledge Center | Gurugram, Haryana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/engineer-machine-learning-at-united-airlines-india-knowledge-center-4487702904) |
-| 81 | Python Developer (AI/ML) -  Surat | WEQ Technologies | Surat, Gujarat, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/python-developer-ai-ml-%C2%A0surat-at-weq-technologies-4495286498) |
-| 82 | AI Engineer – P&amp;B | WSP in India | Noida, Uttar Pradesh, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-engineer-%E2%80%93-p-b-at-wsp-in-india-4493827693) |
+| 54 | AI Engineer 3 | Amadeus | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-engineer-3-at-amadeus-4495301081) |
+| 55 | Machine Learning Engineer | HP | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/machine-learning-engineer-at-hp-4495849000) |
+| 56 | AI engineer - Advisor | NTT DATA North America | Bangalore Urban, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-engineer-advisor-at-ntt-data-north-america-4479526831) |
+| 57 | AI / ML Engineer | Foundrings LLP | Bengaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-ml-engineer-at-foundrings-llp-4496048482) |
+| 58 | Machine Learning Engineer | Lykora Consulting Services Private Limited | Navi Mumbai, Maharashtra, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/machine-learning-engineer-at-lykora-consulting-services-private-limited-4496023713) |
+| 59 | AI Transformation Lead, Marketing | Stripe | San Francisco, New York, Seattle, Chicago, Atlanta, Remote in the US | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=8287910) |
+| 60 | Marketing Strategy & Operations Lead, Global … | Stripe | San Francisco, New York, Seattle, Chicago, Atlanta, Remote in the US | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=8384782) |
+| 61 | Policy Lead, AI Infrastructure | Stripe | US-Remote | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=8334556) |
+| 62 | Staff Product Manager, Sail Core | Stripe | New York, US - Remote (East Coast), Toronto | Not disclosed | Greenhouse | [Apply](https://stripe.com/jobs/search?gh_jid=7913698) |
+| 63 | Manager/Sr. Manager, AI Forward Deployed Engi… | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002) |
+| 64 | Senior ML & AI Technical Solutions Engineer  | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002) |
+| 65 | Senior Software Engineer - Data + AI Observab… | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=7897431002) |
+| 66 | Solutions Architect - Communications, Media, … | Databricks | Remote - Colorado | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8569633002) |
+| 67 | Solutions Architect - Retail | Databricks | Chicago, Illinois; Florida; Northeast - United States; Remote - Georgia; Remote - Massachusetts; Remote - New York; Southeast - United States; Tennessee | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8893728002) |
+| 68 | Solutions Architect - Retail, Consumer Goods,… | Databricks | Central - United States; Northeast - United States; Remote - New York; Southeast - United States | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8615016002) |
+| 69 | Solutions Architect - Retail, Travel & Hospit… | Databricks | Atlanta, Georgia; Central - United States; Remote - North Carolina; West Coast - United States | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=6049142002) |
+| 70 | Sr. Forward Deployed Engineer (FDE) - Retail | Databricks | Remote - California | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8647677002) |
+| 71 | Sr. Software Engineer- Databricks AI | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8924868002) |
+| 72 | Senior Product Manager, Email Security | Cloudflare | Hybrid | Not disclosed | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8173954?gh_jid=8173954) |
+| 73 | Senior Software Engineer, AI & Infrastructure… | Cloudflare | Hybrid | Not disclosed | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8328562?gh_jid=8328562) |
+| 74 | Senior Engineering Manager, AI Foundations | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8275226?gh_jid=8275226) |
+| 75 | Senior Onchain Investigator | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8051513?gh_jid=8051513) |
+| 76 | Senior Software Engineer, Backend (Retail Spo… | Coinbase | Remote - Canada | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8243517?gh_jid=8243517) |
+| 77 | Senior Software Engineer- Blockchain Network | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8094196?gh_jid=8094196) |
+| 78 | Staff Software Engineer, AI Developer Product… | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/8366842?gh_jid=8366842) |
+| 79 | Staff Software Engineer, Core AI Infrastructu… | Coinbase | Remote - USA | Not disclosed | Greenhouse | [Apply](https://www.coinbase.com/careers/positions/7991691?gh_jid=7991691) |
+| 80 | Team Leader-LRM- Mumbai | Paytm | Mumbai, Maharashtra | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/825b704f-6933-4280-aa75-0f2095078077/apply) |
+| 81 | ML Engineer | KeyValue | Kochi, Kerala, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ml-engineer-at-keyvalue-4495881550) |
+| 82 | Machine Learning Engineer | KeyValue | Kochi, Kerala, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/machine-learning-engineer-at-keyvalue-4493499581) |
 | 83 | AI Security Research & Red Team Engineer | Cloudflare | Hybrid | $166,000 - $208,000. | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8097321?gh_jid=8097321) |
 | 84 | Customer Engineer AI/ Start Up's | Cloudflare | Hybrid | $150,000 to $220,000 | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/8350836?gh_jid=8350836) |
 | 85 | Distributed Systems Engineer - Data Platform … | Cloudflare | Hybrid | $168,000 - $231,000. | Greenhouse | [Apply](https://boards.greenhouse.io/cloudflare/jobs/7462801?gh_jid=7462801) |
@@ -230,12 +230,10 @@
 | 89 | Senior Software Engineer, AI Builder Experien… | MongoDB | Gurugram | Not disclosed | Greenhouse | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8106099) |
 | 90 | Senior Software Engineer, AI Framework Integr… | MongoDB | Gurugram | Not disclosed | Greenhouse | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8107301) |
 | 91 | Team Leader-LRM- Chennai | Paytm | Chennai, Tamil Nadu | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/5afeb19c-96d4-4389-b9fd-03781311529a/apply) |
-| 92 | Azure Architect with Agentic AI - GO/JC/5105/… | Golden Opportunities | Mangaluru, Karnataka, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/azure-architect-with-agentic-ai-go-jc-5105-2026-at-golden-opportunities-4495011563) |
-| 93 | Solution Architect Submission Data and Conten… | Roche | Hyderabad, Telangana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/solution-architect-submission-data-and-content-generation-reuse-aidcg-pharma-r-d-at-roche-4476327427) |
-| 94 | AI Solutions Architect – Agentic AI Platforms | Talentgigs | Chennai, Tamil Nadu, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-solutions-architect-%E2%80%93-agentic-ai-platforms-at-talentgigs-4495338983) |
-| 95 | Solution Architect Submission Data and Conten… | Foundrings LLP | Hyderabad, Telangana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/solution-architect-submission-data-and-content-generation-reuse-aidcg-pharma-r-d-at-foundrings-llp-4495873739) |
-| 96 | Data Architect (Microsoft Azure AI foundry, 5… | Archer | Gurugram, Haryana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/data-architect-microsoft-azure-ai-foundry-5-7-yrs-at-archer-4495079363) |
-| 97 | Sr AI / Agentic Engineer | NTT DATA North America | Noida, Uttar Pradesh, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/sr-ai-agentic-engineer-at-ntt-data-north-america-4479538270) |
+| 92 | Solution Architect Submission Data and Conten… | Roche | Hyderabad, Telangana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/solution-architect-submission-data-and-content-generation-reuse-aidcg-pharma-r-d-at-roche-4476327427) |
+| 93 | AI Solutions Architect – Agentic AI Platforms | Talentgigs | Chennai, Tamil Nadu, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-solutions-architect-%E2%80%93-agentic-ai-platforms-at-talentgigs-4495338983) |
+| 94 | Data Architect (Microsoft Azure AI foundry, 5… | Archer | Gurugram, Haryana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/data-architect-microsoft-azure-ai-foundry-5-7-yrs-at-archer-4495079363) |
+| 95 | AI Solution Architect | Techmatic Systems India Pvt Ltd | Hyderabad, Telangana, India | Not disclosed | LinkedIn | [Apply](https://in.linkedin.com/jobs/view/ai-solution-architect-at-techmatic-systems-india-pvt-ltd-4493870925) |
 
 ---
-*Generated by Premium AI Job Scanner v1.0 · 2026-11-28 04:06 IST*
+*Generated by Premium AI Job Scanner v1.0 · 2026-11-29 03:10 IST*
