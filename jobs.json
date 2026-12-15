@@ -1,26 +1,26 @@
 [
   {
     "id": 1,
-    "title": "AI / ML Engineer (Large Language Models, Generative AI, 5-7 yrs)",
+    "title": "Large Language Model Architect (Generative AI, 5-7 yrs)",
     "company": "Archer",
-    "location": "Bengaluru, Karnataka, India",
+    "location": "Mumbai Metropolitan Region",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ai-ml-engineer-large-language-models-generative-ai-5-7-yrs-at-archer-4500946925",
+    "apply_link": "https://in.linkedin.com/jobs/view/large-language-model-architect-generative-ai-5-7-yrs-at-archer-4501427933",
     "posted_date": "",
-    "quality_score": 49,
+    "quality_score": 46,
     "description_snippet": ""
   },
   {
     "id": 2,
-    "title": "Generative AI Architect- Senior Manager",
-    "company": "PwC Acceleration Center India",
-    "location": "Bengaluru East, Karnataka, India",
+    "title": "Senior AI/ML Engineer (Generative AI &amp; Agentic AI)",
+    "company": "IQVIA",
+    "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/generative-ai-architect-senior-manager-at-pwc-acceleration-center-india-4475740468",
+    "apply_link": "https://in.linkedin.com/jobs/view/senior-ai-ml-engineer-generative-ai-agentic-ai-at-iqvia-4501475429",
     "posted_date": "",
-    "quality_score": 43,
+    "quality_score": 39,
     "description_snippet": ""
   },
   {
@@ -61,18 +61,42 @@
   },
   {
     "id": 6,
-    "title": "Lead Solutions Architect - Generative AI (EMEA Emerging DNB)",
-    "company": "Databricks",
-    "location": "Remote - Sweden",
+    "title": "Generative AI Architect/AI Architect",
+    "company": "Tap Growth ai",
+    "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8892968002",
-    "posted_date": "2026-12-04",
-    "quality_score": 28,
-    "description_snippet": "&lt;p&gt;&lt;strong&gt;REQ ID: FEQ227R147&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Location: Sweden (Remote/Hybrid) - will require travel across Europe&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;str"
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/generative-ai-architect-ai-architect-at-tap-growth-ai-4501444227",
+    "posted_date": "",
+    "quality_score": 38,
+    "description_snippet": ""
   },
   {
     "id": 7,
+    "title": "Gen AI &amp; Enterprise AI Architecture",
+    "company": "Quest Global",
+    "location": "Thiruvananthapuram, Kerala, India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/gen-ai-enterprise-ai-architecture-at-quest-global-4501206481",
+    "posted_date": "",
+    "quality_score": 35,
+    "description_snippet": ""
+  },
+  {
+    "id": 8,
+    "title": "Lead Solutions Architect - Generative AI (EMEA Emerging DNB)",
+    "company": "Databricks",
+    "location": "Remote - France",
+    "compensation": "Not disclosed",
+    "source": "Greenhouse",
+    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8892970002",
+    "posted_date": "2026-12-04",
+    "quality_score": 28,
+    "description_snippet": "&lt;p&gt;&lt;strong&gt;REQ ID: FEQ227R147&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Location: France (Remote/Hybrid) - will require travel across Europe&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;str"
+  },
+  {
+    "id": 9,
     "title": "Large Language Model Architect (Microsoft Azure Data Services, 5-7 yrs)",
     "company": "Archer",
     "location": "Pune Division, Maharashtra, India",
@@ -84,19 +108,7 @@
     "description_snippet": ""
   },
   {
-    "id": 8,
-    "title": "Principal AI Architect",
-    "company": "Success Pact",
-    "location": "Bangalore Urban, Karnataka, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/principal-ai-architect-at-success-pact-4499949263",
-    "posted_date": "",
-    "quality_score": 28,
-    "description_snippet": ""
-  },
-  {
-    "id": 9,
+    "id": 10,
     "title": "Senior AI/ML Engineer,",
     "company": "Optum",
     "location": "Bengaluru, Karnataka, India",
@@ -108,7 +120,7 @@
     "description_snippet": ""
   },
   {
-    "id": 10,
+    "id": 11,
     "title": "Senior Software Engineer, backend (Online Storage)",
     "company": "Affirm",
     "location": "Remote Canada",
@@ -120,67 +132,43 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
   },
   {
-    "id": 11,
-    "title": "Applied AI Engineer",
-    "company": "Graviton Research Capital",
-    "location": "Gurugram, Haryana, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/applied-ai-engineer-at-graviton-research-capital-4501714089",
-    "posted_date": "",
-    "quality_score": 23,
-    "description_snippet": ""
-  },
-  {
     "id": 12,
-    "title": "Databricks GenAI Solutions Architect",
-    "company": "Celebal Technologies",
+    "title": "DE-AE-AI Architect-SM-GDSN04",
+    "company": "EY",
     "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/databricks-genai-solutions-architect-at-celebal-technologies-4499964039",
+    "apply_link": "https://in.linkedin.com/jobs/view/de-ae-ai-architect-sm-gdsn04-at-ey-4500314285",
     "posted_date": "",
     "quality_score": 23,
     "description_snippet": ""
   },
   {
     "id": 13,
-    "title": "GenAI Lead",
-    "company": "Flexiple",
-    "location": "Bengaluru, Karnataka, India",
+    "title": "Generative AI Engineer",
+    "company": "Straive",
+    "location": "Gurugram, Haryana, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/genai-lead-at-flexiple-4501942277",
+    "apply_link": "https://in.linkedin.com/jobs/view/generative-ai-engineer-at-straive-4500719837",
     "posted_date": "",
     "quality_score": 23,
     "description_snippet": ""
   },
   {
     "id": 14,
-    "title": "Generative AI Lead",
-    "company": "Coforge",
-    "location": "Noida, Uttar Pradesh, India",
+    "title": "Senior AI/ML Engineer",
+    "company": "Optum India",
+    "location": "Chennai, Tamil Nadu, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/generative-ai-lead-at-coforge-4499965047",
+    "apply_link": "https://in.linkedin.com/jobs/view/senior-ai-ml-engineer-at-optum-india-4502641839",
     "posted_date": "",
-    "quality_score": 20,
+    "quality_score": 21,
     "description_snippet": ""
   },
   {
     "id": 15,
-    "title": "Engineer Senior, Artificial Intelligence (Agentic AI, Python, LLM)- 5 to 8 Years- Pune/ Bangalore",
-    "company": "FIS",
-    "location": "Pune/Pimpri-Chinchwad Area",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/engineer-senior-artificial-intelligence-agentic-ai-python-llm-5-to-8-years-pune-bangalore-at-fis-4485396197",
-    "posted_date": "",
-    "quality_score": 20,
-    "description_snippet": ""
-  },
-  {
-    "id": 16,
     "title": "Staff+ Software Engineer, Inference Velocity",
     "company": "Anthropic",
     "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
@@ -192,7 +180,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h2&gt;&lt;strong&gt;About Anthropic&lt;/strong&gt;&lt;/h2&gt; &lt;p&gt;Anthropic\u2019s mission is to create reliable, interpretable, and steerable AI systems"
   },
   {
-    "id": 17,
+    "id": 16,
     "title": "Principal Data Scientist, Detection",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -204,7 +192,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 18,
+    "id": 17,
     "title": "Senior Machine Learning Engineer",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -216,6 +204,18 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
+    "id": 18,
+    "title": "Staff, Applied Data Scientist",
+    "company": "Twilio",
+    "location": "Remote - US",
+    "compensation": "$159,120 - $198,900",
+    "source": "Greenhouse",
+    "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8405793",
+    "posted_date": "2026-12-14",
+    "quality_score": 19,
+    "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
+  },
+  {
     "id": 19,
     "title": "Staff Machine Learning Engineer",
     "company": "Twilio",
@@ -223,7 +223,7 @@
     "compensation": "$198,560 - $248,200",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258581",
-    "posted_date": "2026-12-11",
+    "posted_date": "2026-12-14",
     "quality_score": 19,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
@@ -242,65 +242,41 @@
   {
     "id": 21,
     "title": "AI/ML Engineer",
-    "company": "Humm Care",
-    "location": "Mumbai, Maharashtra, India",
+    "company": "Populace World Solutions",
+    "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ai-ml-engineer-at-humm-care-4499943523",
+    "apply_link": "https://in.linkedin.com/jobs/view/ai-ml-engineer-at-populace-world-solutions-4502607997",
     "posted_date": "",
     "quality_score": 19,
     "description_snippet": ""
   },
   {
     "id": 22,
-    "title": "AI Engineer- Deep Learning/ Computer Vision",
-    "company": "Relanto",
-    "location": "Bangalore Urban, Karnataka, India",
+    "title": "GenAI Developer",
+    "company": "Docusign",
+    "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ai-engineer-deep-learning-computer-vision-at-relanto-4501940377",
+    "apply_link": "https://in.linkedin.com/jobs/view/genai-developer-at-docusign-4501465938",
     "posted_date": "",
-    "quality_score": 19,
+    "quality_score": 18,
     "description_snippet": ""
   },
   {
     "id": 23,
-    "title": "SDE - III, LLM",
-    "company": "Qure.ai",
-    "location": "Bengaluru, Karnataka, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/sde-iii-llm-at-qure-ai-4499597316",
-    "posted_date": "",
-    "quality_score": 18,
-    "description_snippet": ""
-  },
-  {
-    "id": 24,
-    "title": "Gen AI Developer",
-    "company": "Flexiple",
-    "location": "Bengaluru, Karnataka, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/gen-ai-developer-at-flexiple-4501937395",
-    "posted_date": "",
-    "quality_score": 18,
-    "description_snippet": ""
-  },
-  {
-    "id": 25,
     "title": "Specialist Solutions Architect - AI/ML",
     "company": "Databricks",
-    "location": "Mumbai, India",
+    "location": "Bengaluru, India",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
-    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
+    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
     "posted_date": "2026-12-10",
     "quality_score": 16,
     "description_snippet": "&lt;p data-pm-slice=&quot;1 1 []&quot;&gt;FEQ327R299&lt;/p&gt; &lt;p&gt;As an AI/ML Specialist Solutions Architect (SSA), you will be the trusted technical ML &amp;amp; AI expert to both Databricks cu"
   },
   {
-    "id": 26,
+    "id": 24,
     "title": "Staff Software Engineer, GTM AI Engineering ",
     "company": "Anthropic",
     "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA",
@@ -312,7 +288,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h2&gt;&lt;strong&gt;About Anthropic&lt;/strong&gt;&lt;/h2&gt; &lt;p&gt;Anthropic\u2019s mission is to create reliable, interpretable, and steerable AI systems"
   },
   {
-    "id": 27,
+    "id": 25,
     "title": "Senior Oracle Security and AI Engineer",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -324,19 +300,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 28,
+    "id": 26,
     "title": "Staff Machine Learning Engineer (L4)",
     "company": "Twilio",
     "location": "Remote - India",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-    "posted_date": "2026-12-11",
+    "posted_date": "2026-12-15",
     "quality_score": 16,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 29,
+    "id": 27,
     "title": "Senior Data Scientist, Platform",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -348,7 +324,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 30,
+    "id": 28,
     "title": "Senior Data Scientist, Product ",
     "company": "Coinbase",
     "location": "Remote - UK",
@@ -360,19 +336,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 31,
+    "id": 29,
     "title": "Senior Machine Learning Engineer",
     "company": "Coinbase",
     "location": "Remote - USA",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://www.coinbase.com/careers/positions/8347602?gh_jid=8347602",
-    "posted_date": "2026-11-06",
+    "posted_date": "2026-12-14",
     "quality_score": 16,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 32,
+    "id": 30,
     "title": "Senior Machine Learning Engineer, CX ",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -384,19 +360,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 33,
-    "title": "Senior Machine Learning Platform Engineer - Identity",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://www.coinbase.com/careers/positions/8211490?gh_jid=8211490",
-    "posted_date": "2026-10-30",
-    "quality_score": 16,
-    "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
-  },
-  {
-    "id": 34,
+    "id": 31,
     "title": "Staff Applied Data Scientist, Pricing",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -408,7 +372,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 35,
+    "id": 32,
     "title": "Staff Machine Learning Engineer",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -420,19 +384,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 36,
-    "title": "Staff Machine Learning Engineer, Compliance Automation (Platform)",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://www.coinbase.com/careers/positions/8333165?gh_jid=8333165",
-    "posted_date": "2026-10-30",
-    "quality_score": 16,
-    "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
-  },
-  {
-    "id": 37,
+    "id": 33,
     "title": "Staff Machine Learning Engineer(Platform - Identity)",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -444,19 +396,31 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 38,
-    "title": "AI/ML Engineer",
-    "company": "Cantellat Solutions",
-    "location": "Hyderabad, Telangana, India",
+    "id": 34,
+    "title": "Senior Deep Learning Engineer",
+    "company": "Trail",
+    "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ai-ml-engineer-at-cantellat-solutions-4499108824",
+    "apply_link": "https://in.linkedin.com/jobs/view/senior-deep-learning-engineer-at-trail-4490421169",
     "posted_date": "",
     "quality_score": 16,
     "description_snippet": ""
   },
   {
-    "id": 39,
+    "id": 35,
+    "title": "Staff Machine Learning Engineer",
+    "company": "PayPal",
+    "location": "Bengaluru, Karnataka, India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/staff-machine-learning-engineer-at-paypal-4501955159",
+    "posted_date": "",
+    "quality_score": 16,
+    "description_snippet": ""
+  },
+  {
+    "id": 36,
     "title": "Principal / Senior Solution Architect \u2013 Agentic AI Azure",
     "company": "Celebal Technologies",
     "location": "Chennai, Tamil Nadu, India",
@@ -468,7 +432,7 @@
     "description_snippet": ""
   },
   {
-    "id": 40,
+    "id": 37,
     "title": "Machine Learning Engineer 4",
     "company": "Twilio",
     "location": "Remote - US",
@@ -480,7 +444,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 41,
+    "id": 38,
     "title": "Machine Learning Engineer L2",
     "company": "Twilio",
     "location": "Remote - US",
@@ -492,7 +456,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 42,
+    "id": 39,
     "title": "Machine Learning Engineer L3",
     "company": "Twilio",
     "location": "Remote - US",
@@ -504,7 +468,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 43,
+    "id": 40,
     "title": "Machine Learning Engineer II (ROA + LTV ML)",
     "company": "Affirm",
     "location": "Remote Canada",
@@ -516,7 +480,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
   },
   {
-    "id": 44,
+    "id": 41,
+    "title": "Manager, Machine Learning Engineering, Checkout",
+    "company": "Affirm",
+    "location": "Remote Poland",
+    "compensation": "$48,000-$72,000",
+    "source": "Greenhouse",
+    "apply_link": "https://job-boards.greenhouse.io/affirm/jobs/8041423003",
+    "posted_date": "2026-12-01",
+    "quality_score": 14,
+    "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
+  },
+  {
+    "id": 42,
     "title": "Sr. Solutions Architect - Retail, Travel & Hospitality",
     "company": "Databricks",
     "location": "Atlanta, Georgia; Chicago, Illinois; Dallas, Texas; Phoenix, Arizona; Portland, Oregon; Remote - California; Remote - North Carolina; Seattle, Washington",
@@ -528,7 +504,7 @@
     "description_snippet": "&lt;p&gt;P-256&lt;/p&gt; &lt;p&gt;We are looking for experienced pre-sales professionals with a proven track record of helping large enterprises become more data-driven. Working with the Account Execu"
   },
   {
-    "id": 45,
+    "id": 43,
     "title": "Enterprise GTM Lead, Inference and Agentic AI",
     "company": "Paytm",
     "location": "Noida, Uttar Pradesh",
@@ -538,6 +514,30 @@
     "posted_date": "2026-04-29",
     "quality_score": 13,
     "description_snippet": "\n\nAbout Paytm\n\nPaytm is a pioneer of digital payments in India, serving over 450 million consumers and 45 million merchants across payments, financial services, and commerce. Over the years, Paytm has"
+  },
+  {
+    "id": 44,
+    "title": "Senior AI Engineer",
+    "company": "HSBC",
+    "location": "Kolkata, West Bengal, India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/senior-ai-engineer-at-hsbc-4501908324",
+    "posted_date": "",
+    "quality_score": 13,
+    "description_snippet": ""
+  },
+  {
+    "id": 45,
+    "title": "Lead, AI Engineering",
+    "company": "Bain &amp; Company",
+    "location": "Gurugram, Haryana, India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/lead-ai-engineering-at-bain-company-4488016563",
+    "posted_date": "",
+    "quality_score": 13,
+    "description_snippet": ""
   },
   {
     "id": 46,
@@ -553,66 +553,42 @@
   },
   {
     "id": 47,
-    "title": "Lead, AI Engineering",
-    "company": "Bain &amp; Company",
-    "location": "Gurugram, Haryana, India",
+    "title": "Sr Machine Learning Engineer, Fraud (Crypto &amp; Debit Card)",
+    "company": "PayPal",
+    "location": "Chennai, Tamil Nadu, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/lead-ai-engineering-at-bain-company-4488016563",
+    "apply_link": "https://in.linkedin.com/jobs/view/sr-machine-learning-engineer-fraud-crypto-debit-card-at-paypal-4493681365",
     "posted_date": "",
     "quality_score": 13,
     "description_snippet": ""
   },
   {
     "id": 48,
-    "title": "Senior AI Engineer",
-    "company": "Creospan Inc.",
-    "location": "Pune City, Maharashtra, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/senior-ai-engineer-at-creospan-inc-4500981211",
-    "posted_date": "",
-    "quality_score": 13,
-    "description_snippet": ""
-  },
-  {
-    "id": 49,
-    "title": "Senior AI Engineer",
-    "company": "HSBC",
-    "location": "Kolkata, West Bengal, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/senior-ai-engineer-at-hsbc-4501908324",
-    "posted_date": "",
-    "quality_score": 13,
-    "description_snippet": ""
-  },
-  {
-    "id": 50,
-    "title": "Staff Machine Learning Engineer, Fraud (Crypto &amp; Debit Card)",
-    "company": "PayPal",
-    "location": "Chennai, Tamil Nadu, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/staff-machine-learning-engineer-fraud-crypto-debit-card-at-paypal-4492961497",
-    "posted_date": "",
-    "quality_score": 13,
-    "description_snippet": ""
-  },
-  {
-    "id": 51,
-    "title": "Evergreen - AI Engineer, AI FDE",
+    "title": "AI Engineer, AI FDE",
     "company": "Databricks",
     "location": "Bengaluru, India",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8878948002",
-    "posted_date": "2026-12-13",
+    "posted_date": "2026-12-14",
     "quality_score": 11,
     "description_snippet": "&lt;p&gt;&lt;strong&gt;CSQ326R35&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Mission&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;The Machine Learning (ML) Practice team is a highly specialized customer-faci"
   },
   {
-    "id": 52,
+    "id": 49,
+    "title": "Evergreen - AI Engineer, AI FDE",
+    "company": "Databricks",
+    "location": "Mumbai, India",
+    "compensation": "Not disclosed",
+    "source": "Greenhouse",
+    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8878949002",
+    "posted_date": "2026-12-13",
+    "quality_score": 11,
+    "description_snippet": "&lt;p&gt;&lt;strong&gt;CSQ326R35&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;AI Engineer - FDE (Forward Deployed Engineer)&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Mission&lt;/strong&gt;&lt"
+  },
+  {
+    "id": 50,
     "title": "Research Engineer, Machine Learning (RL Velocity)",
     "company": "Anthropic",
     "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | New York City, NY",
@@ -624,7 +600,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h2&gt;&lt;strong&gt;About Anthropic&lt;/strong&gt;&lt;/h2&gt; &lt;p&gt;Anthropic\u2019s mission is to create reliable, interpretable, and steerable AI systems"
   },
   {
-    "id": 53,
+    "id": 51,
     "title": "State and Local Affairs Lead, Midwest ",
     "company": "Anthropic",
     "location": "Remote-Friendly, United States",
@@ -636,7 +612,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h2&gt;&lt;strong&gt;About Anthropic&lt;/strong&gt;&lt;/h2&gt; &lt;p&gt;Anthropic\u2019s mission is to create reliable, interpretable, and steerable AI systems"
   },
   {
-    "id": 54,
+    "id": 52,
     "title": "Member of Technical Staff - Workers AI Applied Research",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -648,7 +624,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 55,
+    "id": 53,
     "title": "Principal Campaign Manager",
     "company": "Cloudflare",
     "location": "Distributed; Hybrid",
@@ -660,7 +636,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 56,
+    "id": 54,
     "title": "Senior Customer Engineer AI/ Start Up's",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -672,7 +648,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 57,
+    "id": 55,
     "title": "Senior Customer Engineer, Enterprise AI  - Bay Area",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -684,7 +660,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 58,
+    "id": 56,
     "title": "Senior Named Account Executive (AI & Digital Natives)",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -696,7 +672,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 59,
+    "id": 57,
     "title": "Senior Territory Account Executive, Ukraine",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -708,7 +684,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 60,
+    "id": 58,
     "title": "Solutions Architect, AI/Cloudflare Developer Platform ",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -720,31 +696,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 61,
+    "id": 59,
     "title": "Machine Learning Engineer (L3)",
     "company": "Twilio",
     "location": "Remote - India",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-    "posted_date": "2026-12-11",
+    "posted_date": "2026-12-15",
     "quality_score": 11,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 62,
-    "title": "Manager, Machine Learning Engineering, Checkout",
-    "company": "Affirm",
-    "location": "Remote Spain",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://job-boards.greenhouse.io/affirm/jobs/8041432003",
-    "posted_date": "2026-12-01",
-    "quality_score": 11,
-    "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
-  },
-  {
-    "id": 63,
+    "id": 60,
     "title": "Senior Software Engineer, Backend (AI Platform)",
     "company": "Affirm",
     "location": "Remote Canada",
@@ -756,7 +720,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
   },
   {
-    "id": 64,
+    "id": 61,
     "title": "Senior Software Engineer, Backend (ML Feature Platform)",
     "company": "Affirm",
     "location": "Remote US",
@@ -768,7 +732,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
   },
   {
-    "id": 65,
+    "id": 62,
     "title": "Senior Software Engineer, Backend (ML Training and Serving) ",
     "company": "Affirm",
     "location": "Remote Canada",
@@ -780,19 +744,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
   },
   {
-    "id": 66,
+    "id": 63,
     "title": "Staff Security Engineer, Enterprise AI",
     "company": "Affirm",
-    "location": "Remote Canada",
-    "compensation": "$173,000 - $233,000",
+    "location": "Remote US",
+    "compensation": "$220,000 - $280,000",
     "source": "Greenhouse",
-    "apply_link": "https://job-boards.greenhouse.io/affirm/jobs/7994555003",
+    "apply_link": "https://job-boards.greenhouse.io/affirm/jobs/7994553003",
     "posted_date": "2026-12-01",
     "quality_score": 11,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;At Affirm, we exist for the moments that matter\u2014giving people a clear, predictable way to pay over time, with no hidden fees, no surprises, and no t"
   },
   {
-    "id": 67,
+    "id": 64,
     "title": "Machine Learning Engineer, CX Intelligence",
     "company": "Coinbase",
     "location": "Remote - Brazil",
@@ -804,19 +768,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 68,
+    "id": 65,
     "title": "Staff Product Designer, Onchain Yield & Investments ",
     "company": "Coinbase",
     "location": "Remote - USA",
     "compensation": "rs, l",
     "source": "Greenhouse",
     "apply_link": "https://www.coinbase.com/careers/positions/8397873?gh_jid=8397873",
-    "posted_date": "2026-11-18",
+    "posted_date": "2026-12-14",
     "quality_score": 11,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 69,
+    "id": 66,
     "title": "Machine Learning Engineer",
     "company": "Vastika Inc",
     "location": "Mumbai, Maharashtra, India",
@@ -828,31 +792,7 @@
     "description_snippet": ""
   },
   {
-    "id": 70,
-    "title": "ML Engineer",
-    "company": "Anko GCC",
-    "location": "Bengaluru, Karnataka, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ml-engineer-at-anko-gcc-4492881631",
-    "posted_date": "",
-    "quality_score": 11,
-    "description_snippet": ""
-  },
-  {
-    "id": 71,
-    "title": "AI Engineer",
-    "company": "Foundrings LLP",
-    "location": "Bengaluru, Karnataka, India",
-    "compensation": "Not disclosed",
-    "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ai-engineer-at-foundrings-llp-4501786957",
-    "posted_date": "",
-    "quality_score": 11,
-    "description_snippet": ""
-  },
-  {
-    "id": 72,
+    "id": 67,
     "title": "AI Transformation Lead, Marketing",
     "company": "Stripe",
     "location": "San Francisco, New York, Seattle, Chicago, Atlanta, Remote in the US",
@@ -864,7 +804,7 @@
     "description_snippet": "&lt;h2&gt;Who we are&lt;/h2&gt; &lt;h3&gt;About Stripe&lt;/h3&gt; &lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies \u2014 from the world&#39;s largest enterprise"
   },
   {
-    "id": 73,
+    "id": 68,
     "title": "Marketing Strategy & Operations Lead, Global Demand, Campaigns, Field Marketing",
     "company": "Stripe",
     "location": "San Francisco, New York, Seattle, Chicago, Atlanta, Remote in the US",
@@ -876,7 +816,7 @@
     "description_snippet": "&lt;h2&gt;&lt;strong&gt;Who we are &lt;/strong&gt;&lt;/h2&gt; &lt;h3&gt;&lt;strong&gt;About Stripe&lt;/strong&gt;&lt;/h3&gt; &lt;p&gt;Stripe is a financial infrastructure platform for businesses. Mill"
   },
   {
-    "id": 74,
+    "id": 69,
     "title": "Paid Media Lead, OpenRouter",
     "company": "Stripe",
     "location": "US - Remote",
@@ -888,19 +828,7 @@
     "description_snippet": "&lt;h2&gt;&lt;strong&gt;Who we are &lt;/strong&gt;&lt;/h2&gt; &lt;h3&gt;&lt;strong&gt;About Stripe&lt;/strong&gt;&lt;/h3&gt; &lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Stripe is a financ"
   },
   {
-    "id": 75,
-    "title": "Policy Lead, AI Infrastructure",
-    "company": "Stripe",
-    "location": "US-Remote",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://stripe.com/jobs/search?gh_jid=8334556",
-    "posted_date": "2026-11-19",
-    "quality_score": 8,
-    "description_snippet": "&lt;h2&gt;&lt;strong&gt;Who we are &lt;/strong&gt;&lt;/h2&gt; &lt;h3&gt;&lt;strong&gt;About Stripe&lt;/strong&gt;&lt;/h3&gt; &lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Stripe is a financ"
-  },
-  {
-    "id": 76,
+    "id": 70,
     "title": "Staff Product Manager, Sail Core",
     "company": "Stripe",
     "location": "New York, US - Remote (East Coast), Toronto",
@@ -912,7 +840,7 @@
     "description_snippet": "&lt;h2&gt;Who we are&lt;/h2&gt; &lt;h3&gt;About Stripe&lt;/h3&gt; &lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies\u2014from the world&#39;s largest enterprises "
   },
   {
-    "id": 77,
+    "id": 71,
     "title": "Manager/Sr. Manager, AI Forward Deployed Engineering",
     "company": "Databricks",
     "location": "Bengaluru, India",
@@ -924,7 +852,7 @@
     "description_snippet": "&lt;h3&gt;&lt;strong&gt;CSQ427R238&lt;/strong&gt;&lt;/h3&gt; &lt;h3&gt;&lt;strong&gt;Sr. Manager, AI Forward Deployed Engineering (FDE)&lt;/strong&gt;&lt;/h3&gt; &lt;h4&gt;&lt;strong&gt;Mission&lt;/st"
   },
   {
-    "id": 78,
+    "id": 72,
     "title": "Senior ML & AI Technical Solutions Engineer ",
     "company": "Databricks",
     "location": "Bengaluru, India",
@@ -936,19 +864,19 @@
     "description_snippet": "&lt;p&gt;P-1377&lt;/p&gt; &lt;h4&gt;&lt;strong&gt;Mission&lt;/strong&gt;&lt;/h4&gt; &lt;p&gt;As a Senior ML and AI Technical Solutions Engineer, you play a critical role by helping customers debug and"
   },
   {
-    "id": 79,
+    "id": 73,
     "title": "Solutions Architect - Communications, Media, Entertainment and Games",
     "company": "Databricks",
-    "location": "Remote - Pennsylvania",
+    "location": "Remote - Colorado",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
-    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8755482002",
+    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8569633002",
     "posted_date": "2026-12-04",
     "quality_score": 8,
-    "description_snippet": "&lt;p data-renderer-start-pos=&quot;1648&quot;&gt;FEQ227R273&lt;br&gt;&lt;br&gt;While candidates in the listed location(s) are encouraged for this role, candidates in other locations will be considere"
+    "description_snippet": "&lt;p data-renderer-start-pos=&quot;1648&quot;&gt;FEQ327R208&lt;br&gt;&lt;br&gt;&lt;/p&gt; &lt;p data-pm-slice=&quot;1 1 []&quot;&gt;&lt;strong&gt;Location Requirement:&lt;/strong&gt; This is a remote"
   },
   {
-    "id": 80,
+    "id": 74,
     "title": "Solutions Architect (Pre-sales) - Kansai Region",
     "company": "Databricks",
     "location": "Remote - Japan",
@@ -960,19 +888,7 @@
     "description_snippet": "&lt;p&gt;&lt;strong&gt;Location:&lt;/strong&gt; Osaka, Japan&lt;br&gt;&lt;strong&gt;Req ID:&lt;/strong&gt; FEQ427R278&lt;br&gt;&lt;strong&gt;Reporting to:&lt;/strong&gt; Manager, Field Engineering&lt;"
   },
   {
-    "id": 81,
-    "title": "Solutions Architect - Retail",
-    "company": "Databricks",
-    "location": "Chicago, Illinois; Florida; Northeast - United States; Remote - Georgia; Remote - Massachusetts; Remote - New York; Southeast - United States; Tennessee",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8893728002",
-    "posted_date": "2026-12-04",
-    "quality_score": 8,
-    "description_snippet": "&lt;h3&gt;&lt;strong&gt;Solutions Architect (L5)&lt;/strong&gt;&lt;/h3&gt; &lt;p&gt;&lt;strong&gt;FEQ128R146&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;The Role&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;"
-  },
-  {
-    "id": 82,
+    "id": 75,
     "title": "Solutions Architect - Retail, Travel & Hospitality ",
     "company": "Databricks",
     "location": "Atlanta, Georgia; Central - United States; Remote - North Carolina; West Coast - United States",
@@ -984,7 +900,7 @@
     "description_snippet": "&lt;p&gt;P-256&lt;/p&gt; &lt;p&gt;We are looking for experienced pre-sales professionals who have a successful track record helping large enterprises become more data-driven. Working with the Account "
   },
   {
-    "id": 83,
+    "id": 76,
     "title": "Senior Software Engineer, AI & Infrastructure Planning",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -996,7 +912,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 84,
+    "id": 77,
     "title": "Senior Systems Engineer, AI Search",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1008,7 +924,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 85,
+    "id": 78,
     "title": "Senior Engineering Manager, AI Foundations",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -1020,7 +936,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 86,
+    "id": 79,
     "title": "Senior Onchain Investigator",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -1032,31 +948,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 87,
+    "id": 80,
     "title": "Senior Software Engineer, Backend (Retail Spot)",
     "company": "Coinbase",
     "location": "Remote - Canada",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://www.coinbase.com/careers/positions/8243517?gh_jid=8243517",
-    "posted_date": "2026-12-03",
+    "posted_date": "2026-12-14",
     "quality_score": 8,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 88,
-    "title": "Senior Software Engineer- Blockchain Network",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://www.coinbase.com/careers/positions/8094196?gh_jid=8094196",
-    "posted_date": "2026-10-30",
-    "quality_score": 8,
-    "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
-  },
-  {
-    "id": 89,
+    "id": 81,
     "title": "Staff Blockchain Security Engineer",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -1068,7 +972,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 90,
+    "id": 82,
     "title": "Staff Software Engineer, AI Developer Productivity",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -1080,7 +984,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 91,
+    "id": 83,
     "title": "Staff Software Engineer, Core AI Infrastructure",
     "company": "Coinbase",
     "location": "Remote - USA",
@@ -1092,7 +996,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Ready to do the most impactful work of your career? &lt;a href=&quot;https://www.coinbase.com/?utm_campaign=mt_o_m_w_m_m__coi_0_jd-onchain&amp;amp;u"
   },
   {
-    "id": 92,
+    "id": 84,
     "title": "Team Leader-LRM- Mumbai",
     "company": "Paytm",
     "location": "Mumbai, Maharashtra",
@@ -1104,31 +1008,31 @@
     "description_snippet": "About Us:\nPaytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small busines"
   },
   {
-    "id": 93,
-    "title": "Software Engineer - AI/ML",
-    "company": "Silentra Networks",
-    "location": "Thiruvananthapuram, Kerala, India",
+    "id": 85,
+    "title": "AI Engineer I",
+    "company": "Strategy",
+    "location": "Pune/Pimpri-Chinchwad Area",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/software-engineer-ai-ml-at-silentra-networks-4500920443",
+    "apply_link": "https://in.linkedin.com/jobs/view/ai-engineer-i-at-strategy-4501498395",
     "posted_date": "",
     "quality_score": 8,
     "description_snippet": ""
   },
   {
-    "id": 94,
-    "title": "Data Architect-(Databricks &amp; AI)",
-    "company": "Brihati Global Edge Solutions",
-    "location": "Greater Bengaluru Area",
+    "id": 86,
+    "title": "Senior Engineer Software - AI [T500-31544]",
+    "company": "Albertsons Companies India",
+    "location": "Bengaluru, Karnataka, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/data-architect-databricks-ai-at-brihati-global-edge-solutions-4500964512",
+    "apply_link": "https://in.linkedin.com/jobs/view/senior-engineer-software-ai-t500-31544-at-albertsons-companies-india-4501968092",
     "posted_date": "",
     "quality_score": 8,
     "description_snippet": ""
   },
   {
-    "id": 95,
+    "id": 87,
     "title": "Machine Learning Engineer",
     "company": "AiLogic Neural Network Pvt Ltd",
     "location": "Hyderabad, Telangana, India",
@@ -1140,19 +1044,19 @@
     "description_snippet": ""
   },
   {
-    "id": 96,
-    "title": "AI Engineer - (Hyderabad / Kolkata) - upto 30LPA",
-    "company": "datavruti",
-    "location": "Kolkata, West Bengal, India",
+    "id": 88,
+    "title": "Machine Learning Engineer",
+    "company": "ThreatXIntel",
+    "location": "Chennai, Tamil Nadu, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/ai-engineer-hyderabad-kolkata-upto-30lpa-at-datavruti-4500908639",
+    "apply_link": "https://in.linkedin.com/jobs/view/machine-learning-engineer-at-threatxintel-4501417995",
     "posted_date": "",
     "quality_score": 8,
     "description_snippet": ""
   },
   {
-    "id": 97,
+    "id": 89,
     "title": "AI Security Research & Red Team Engineer",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1164,7 +1068,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 98,
+    "id": 90,
     "title": "Community Engineer, AI & Developer Experience",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1176,7 +1080,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 99,
+    "id": 91,
     "title": "Customer Engineer AI/ Start Up's",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1188,7 +1092,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 100,
+    "id": 92,
     "title": "Digital Native  Account Executive, Spain",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1200,7 +1104,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 101,
+    "id": 93,
     "title": "Distributed Systems Engineer - Data Platform (Delivery, Database, Retrieval)",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1212,31 +1116,31 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 102,
+    "id": 94,
     "title": "Enterprise Account Executive, Thailand",
     "company": "Cloudflare",
     "location": "Hybrid",
     "compensation": "rs. L",
     "source": "Greenhouse",
     "apply_link": "https://boards.greenhouse.io/cloudflare/jobs/8304855?gh_jid=8304855",
-    "posted_date": "2026-12-04",
+    "posted_date": "2026-12-14",
     "quality_score": 6,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 103,
+    "id": 95,
     "title": "Named Account Executive, Thailand",
     "company": "Cloudflare",
     "location": "Hybrid",
     "compensation": "rs. L",
     "source": "Greenhouse",
     "apply_link": "https://boards.greenhouse.io/cloudflare/jobs/7783835?gh_jid=7783835",
-    "posted_date": "2026-12-04",
+    "posted_date": "2026-12-14",
     "quality_score": 6,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 104,
+    "id": 96,
     "title": "Supply Chain Program Manager - Rack Integration",
     "company": "Cloudflare",
     "location": "Hybrid",
@@ -1248,19 +1152,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Us&lt;/h3&gt; &lt;p&gt;At Cloudflare, we are on a mission to help build a better Internet. Today the company runs one of the world\u2019s largest "
   },
   {
-    "id": 105,
-    "title": "Senior Forward Deployed Engineer (Retail)",
-    "company": "Databricks",
-    "location": "Atlanta, Georgia; Austin, Texas; Boston, Massachusetts; Chicago, Illinois; Connecticut; Dallas, Texas; Denver, Colorado; Detroit, Michigan; Florida, United States; Indiana; Kansas City, Missouri; Los Angeles, California; Minnesota; Nevada; New Jersey; New Mexico; New York City, New York; Ohio; Phoenix, Arizona; San Francisco, California; Wisconsin",
-    "compensation": "Not disclosed",
-    "source": "Greenhouse",
-    "apply_link": "https://databricks.com/company/careers/open-positions/job?gh_jid=8971681002",
-    "posted_date": "2026-12-07",
-    "quality_score": 5,
-    "description_snippet": "&lt;p&gt;CSQ427R168&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Please note: This role is part of the Professional Services team and requires 25% travel to customer sites as needed.&lt;/strong&gt;&lt;/p&gt; &lt;"
-  },
-  {
-    "id": 106,
+    "id": 97,
     "title": "Senior Software Engineer, AI Builder Experience (ABX)",
     "company": "MongoDB",
     "location": "Gurugram",
@@ -1272,7 +1164,7 @@
     "description_snippet": "&lt;p&gt;AI agents are transforming the way developers interact with software - and databases are no exception. We&#39;re seeking a Senior Software Engineer to join our AI Interfaces team within AI Bu"
   },
   {
-    "id": 107,
+    "id": 98,
     "title": "Senior Software Engineer, AI Framework Integrations",
     "company": "MongoDB",
     "location": "Gurugram",
@@ -1284,7 +1176,7 @@
     "description_snippet": "&lt;p&gt;AI frameworks like LangChain, LlamaIndex, and n8n are quickly becoming the default way developers build with AI \u2014 and MongoDB wants to be the data platform that shows up everywhere they build"
   },
   {
-    "id": 108,
+    "id": 99,
     "title": "Lead Security Engineer (Data Protection)- PML",
     "company": "Paytm",
     "location": "Noida, Uttar Pradesh",
@@ -1296,7 +1188,7 @@
     "description_snippet": "About Us:\nPaytm is India\u2019s largest digital payments and financial services platform, leading the mobile QR revolution. We power millions of businesses and individuals, and we\u2019re building scalable, res"
   },
   {
-    "id": 109,
+    "id": 100,
     "title": "Team Leader-LRM- Chennai",
     "company": "Paytm",
     "location": "Chennai, Tamil Nadu",
@@ -1308,13 +1200,49 @@
     "description_snippet": "About Us:\nPaytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small busines"
   },
   {
-    "id": 110,
-    "title": "Senior AI Software Engineer",
-    "company": "DNV",
+    "id": 101,
+    "title": "Senior Engineer AI",
+    "company": "Litmus7",
+    "location": "Kochi, Kerala, India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/senior-engineer-ai-at-litmus7-4338772684",
+    "posted_date": "",
+    "quality_score": 5,
+    "description_snippet": ""
+  },
+  {
+    "id": 102,
+    "title": "AI Solutions Architect",
+    "company": "Cactus Communications",
+    "location": "India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/ai-solutions-architect-at-cactus-communications-4456881947",
+    "posted_date": "",
+    "quality_score": 5,
+    "description_snippet": ""
+  },
+  {
+    "id": 103,
+    "title": "AI Solution Architect (RS1117FT RM 4666)",
+    "company": "Source-Right",
     "location": "Chennai, Tamil Nadu, India",
     "compensation": "Not disclosed",
     "source": "LinkedIn",
-    "apply_link": "https://in.linkedin.com/jobs/view/senior-ai-software-engineer-at-dnv-4491911833",
+    "apply_link": "https://in.linkedin.com/jobs/view/ai-solution-architect-rs1117ft-rm-4666-at-source-right-4502652698",
+    "posted_date": "",
+    "quality_score": 5,
+    "description_snippet": ""
+  },
+  {
+    "id": 104,
+    "title": "AI Solution Architect",
+    "company": "Syncarp",
+    "location": "Chennai, Tamil Nadu, India",
+    "compensation": "Not disclosed",
+    "source": "LinkedIn",
+    "apply_link": "https://in.linkedin.com/jobs/view/ai-solution-architect-at-syncarp-4502612598",
     "posted_date": "",
     "quality_score": 5,
     "description_snippet": ""
