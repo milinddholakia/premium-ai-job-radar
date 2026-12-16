@@ -730,7 +730,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 global scan_state
                 scan_state["is_running"] = True
                 scan_state["started_at"] = datetime.now().isoformat()
-                scan_state["message"] = "Scanning Greenhouse, Lever, and LinkedIn..."
+                scan_state["message"] = "Scanning Greenhouse, Ashby, and Lever ATS (direct company portals)..."
                 try:
                     res = subprocess.run(
                         [sys.executable, str(SCANNER_SCRIPT)],

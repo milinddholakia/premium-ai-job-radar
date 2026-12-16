@@ -93,6 +93,14 @@
           <span id="scan-btn-text">Refresh Radar</span>
         </button>
 
+        <!-- Auto-Fill Extension Button -->
+        <button onclick="toggleExtModal()" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition-colors" title="One-click ATS Auto-Fill Chrome Extension">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+          <span class="hidden sm:inline">Auto-Fill Ext</span>
+        </button>
+
         <!-- Markdown Report Button -->
         <button onclick="toggleMarkdownModal()" class="flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
           <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -224,10 +232,10 @@
 
         <span class="text-xs font-semibold text-slate-400 mr-1">Source:</span>
         <button onclick="setSourceFilter('all')" data-src="all" class="src-pill text-xs px-3 py-1 rounded-lg bg-indigo-600 text-white font-medium transition-colors">All</button>
-        <button onclick="setSourceFilter('direct_ats')" data-src="direct_ats" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">✨ Direct ATS (100% Active)</button>
+        <button onclick="setSourceFilter('direct_ats')" data-src="direct_ats" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">✨ Direct ATS</button>
         <button onclick="setSourceFilter('Greenhouse')" data-src="Greenhouse" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Greenhouse</button>
+        <button onclick="setSourceFilter('Ashby')" data-src="Ashby" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Ashby</button>
         <button onclick="setSourceFilter('Lever')" data-src="Lever" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Lever</button>
-        <button onclick="setSourceFilter('LinkedIn')" data-src="LinkedIn" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">LinkedIn (48h)</button>
       </div>
     </div>
 
@@ -244,6 +252,31 @@
     </div>
 
   </main>
+
+  <!-- CHROME AUTO-FILL EXTENSION MODAL -->
+  <div id="modal-extension" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="glass-card bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-white text-sm sm:text-base">Apex GenAI Auto-Fill Chrome Extension (MV3)</h3>
+        <button onclick="toggleExtModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-300">
+        <p>Auto-fills candidate details, expected CTC (₹50 LPA+), notice period, links, and attaches your <strong>Resume PDF</strong> on Greenhouse, Ashby, Lever, Workday, Stripe, Databricks, and Coinbase.</p>
+        <ol class="list-decimal list-inside space-y-1.5 text-slate-300 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <li>Open <code class="text-indigo-300">chrome://extensions</code> in Google Chrome and turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and select the <code class="text-indigo-300">chrome-extension/</code> folder in this repository.</li>
+          <li>Click the extension icon → <strong>Configure Profile &amp; Upload Resume PDF</strong> once.</li>
+          <li>Open any job via <strong>Apply Direct</strong> and click <strong>Auto-Fill Form</strong> on the floating widget!</li>
+        </ol>
+      </div>
+      <div class="p-3 border-t border-slate-800 flex justify-between items-center bg-slate-950/40 rounded-b-2xl">
+        <a href="https://github.com/milinddholakia/premium-ai-job-radar/tree/main/chrome-extension" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-400 hover:underline">View chrome-extension/ on GitHub →</a>
+        <button onclick="toggleExtModal()" class="text-xs px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MARKDOWN REPORT MODAL -->
   <div id="modal-markdown" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6">
@@ -272,10 +305,45 @@
     let allJobs = [];
     let savedJobIds = new Set(JSON.parse(localStorage.getItem('saved_ai_jobs') || '[]'));
     let hiddenJobIds = new Set(JSON.parse(localStorage.getItem('hidden_ai_jobs') || '[]'));
+    let appliedUrlsMap = JSON.parse(localStorage.getItem('applied_ai_urls') || '{}');
     let activeLocFilter = 'all';
     let activeRoleFilter = 'all';
     let activeSrcFilter = 'all';
     let onlySaved = false;
+
+    function normalizeJobUrl(rawUrl) {
+      try {
+        const u = new URL(rawUrl);
+        u.hash = '';
+        return (u.origin + u.pathname).replace(/\/+$/, '').replace(/\/application$/, '').replace(/\/apply$/, '');
+      } catch {
+        return (rawUrl || '').split('#')[0].split('?')[0].replace(/\/+$/, '');
+      }
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== window || !event.data) return;
+      if (event.data.type === 'APEX_EXT_APPLIED_SYNC' && event.data.appliedJobs) {
+        appliedUrlsMap = { ...appliedUrlsMap, ...event.data.appliedJobs };
+        renderJobs();
+      }
+    });
+
+    function markJobApplied(job, e) {
+      if (e) e.stopPropagation();
+      const norm = normalizeJobUrl(job.apply_link);
+      const payload = {
+        url: job.apply_link,
+        title: job.title,
+        company: job.company,
+        source: job.source,
+        appliedAt: new Date().toISOString()
+      };
+      appliedUrlsMap[norm] = payload;
+      localStorage.setItem('applied_ai_urls', JSON.stringify(appliedUrlsMap));
+      window.postMessage({ type: 'APEX_PAGE_MARK_APPLIED', payload }, window.location.origin);
+      renderJobs();
+    }
 
     async function loadJobs() {
       try {
@@ -335,7 +403,7 @@
       document.getElementById('stat-india').innerText = indiaCount;
 
       // Top Tier Product
-      const tierOne = /anthropic|databricks|stripe|coinbase|cloudflare|affirm|twilio|mongodb|elastic|paytm|barclays|american express/i;
+      const tierOne = /openai|anthropic|perplexity|databricks|stripe|coinbase|sarvam|cohere|glean|scale ai|cloudflare|affirm|twilio|mongodb|elastic|paytm|cred|meesho|palantir|snowflake/i;
       const premiumCount = visible.filter(j => tierOne.test(j.company)).length;
       document.getElementById('stat-premium').innerText = premiumCount;
 
@@ -461,7 +529,7 @@
         // Source filter
         if (activeSrcFilter !== 'all') {
           if (activeSrcFilter === 'direct_ats') {
-            if (job.source !== 'Greenhouse' && job.source !== 'Lever') return false;
+            if (job.source !== 'Greenhouse' && job.source !== 'Lever' && job.source !== 'Ashby') return false;
           } else {
             if (job.source !== activeSrcFilter) return false;
           }
@@ -484,13 +552,15 @@
 
       container.innerHTML = filtered.map(job => {
         const isSaved = savedJobIds.has(job.id);
+        const isApplied = Boolean(appliedUrlsMap[normalizeJobUrl(job.apply_link)]);
         const hasComp = job.compensation && job.compensation !== 'Not disclosed';
         const isArchitect = /architect/i.test(job.title);
         const isStaff = /staff|principal|lead/i.test(job.title);
-        const isDirect = job.source === 'Greenhouse' || job.source === 'Lever';
+        const isDirect = job.source === 'Greenhouse' || job.source === 'Lever' || job.source === 'Ashby';
 
         let srcBadge = 'bg-slate-800 text-slate-300 border-slate-700';
         if (job.source === 'Greenhouse') srcBadge = 'bg-emerald-950/60 text-emerald-300 border-emerald-600/50';
+        else if (job.source === 'Ashby') srcBadge = 'bg-violet-950/60 text-violet-300 border-violet-600/50';
         else if (job.source === 'Lever') srcBadge = 'bg-cyan-950/60 text-cyan-300 border-cyan-600/50';
         else if (job.source === 'LinkedIn') srcBadge = 'bg-blue-950/60 text-blue-300 border-blue-600/50';
 
@@ -500,7 +570,8 @@
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-lg border border-indigo-500/20">${escapeHtml(job.company)}</span>
                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-md border ${srcBadge}">${escapeHtml(job.source)}</span>
-                ${isDirect ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-950/40 text-emerald-400 border border-emerald-700/40">🟢 Direct Career Portal</span>' : '<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700">⚡ Fast-Filling</span>'}
+                ${isDirect ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-950/40 text-emerald-400 border border-emerald-700/40">🟢 Direct Company ATS</span>' : '<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700">⚡ Fast-Filling</span>'}
+                ${isApplied ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-600/20 text-emerald-300 border border-emerald-500/40">✅ Applied</span>' : ''}
                 ${isArchitect ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-purple-950/60 text-purple-300 border border-purple-700/50">🏛️ Architect</span>' : ''}
                 ${isStaff ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-950/60 text-amber-300 border border-amber-700/50">⭐ Senior/Lead</span>' : ''}
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-950/40 text-indigo-300 border border-indigo-800/40">₹50 LPA+ Target</span>
@@ -607,6 +678,10 @@
           clearInterval(scanInterval);
         }
       }, 2500);
+    }
+
+    function toggleExtModal() {
+      document.getElementById('modal-extension').classList.toggle('hidden');
     }
 
     // MARKDOWN MODAL

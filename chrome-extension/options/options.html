@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Apex GenAI Auto-Fill — Candidate Profile &amp; Resume</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: #0b0f19;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    input, textarea, select {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f8fafc;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .resume-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px dashed #475569;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-save { background: #4f46e5; color: #fff; }
+    .btn-clear { background: #1e293b; color: #cbd5e1; }
+    .toast { font-size: 13px; color: #34d399; }
+    .history {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #1f2937;
+    }
+    .history h2 { font-size: 15px; margin: 0 0 10px; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    a { color: #818cf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Candidate Auto-Fill Profile</h1>
+    <p class="sub">Stored locally in your browser via <code>chrome.storage.local</code>. Never uploaded anywhere except when you click Auto-Fill on an application page.</p>
+
+    <form id="profile-form">
+      <div class="grid">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" placeholder="Milind">
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" placeholder="Dholakia">
+        </div>
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Milind Dholakia">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98xxxxxxxx">
+        </div>
+        <div class="field">
+          <label for="location">Preferred City / Location</label>
+          <input id="location" name="location" type="text" placeholder="Bengaluru / Mumbai, India">
+        </div>
+        <div class="field">
+          <label for="linkedin">LinkedIn URL</label>
+          <input id="linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/...">
+        </div>
+        <div class="field">
+          <label for="github">GitHub URL</label>
+          <input id="github" name="github" type="url" placeholder="https://github.com/milinddholakia">
+        </div>
+        <div class="field">
+          <label for="portfolio">Portfolio / Website</label>
+          <input id="portfolio" name="portfolio" type="url" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="currentCompany">Current Company</label>
+          <input id="currentCompany" name="currentCompany" type="text">
+        </div>
+        <div class="field">
+          <label for="currentTitle">Current Title</label>
+          <input id="currentTitle" name="currentTitle" type="text" placeholder="Senior GenAI / Applied AI Engineer">
+        </div>
+        <div class="field">
+          <label for="yearsExperience">Years of Experience</label>
+          <input id="yearsExperience" name="yearsExperience" type="text" value="7">
+        </div>
+        <div class="field">
+          <label for="currentCtc">Current Compensation</label>
+          <input id="currentCtc" name="currentCtc" type="text" placeholder="42 LPA">
+        </div>
+        <div class="field">
+          <label for="expectedCtc">Expected Compensation</label>
+          <input id="expectedCtc" name="expectedCtc" type="text" value="50 LPA+">
+        </div>
+        <div class="field">
+          <label for="noticePeriod">Notice Period</label>
+          <input id="noticePeriod" name="noticePeriod" type="text" value="30 days">
+        </div>
+        <div class="field">
+          <label for="workAuthorizedIndia">Legally Authorized to Work (India)?</label>
+          <select id="workAuthorizedIndia" name="workAuthorizedIndia">
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="requireSponsorship">Require Visa Sponsorship?</label>
+          <select id="requireSponsorship" name="requireSponsorship">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="pitch">Short Summary / Cover Note (for open-ended text boxes)</label>
+          <textarea id="pitch" name="pitch" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="resume-box">
+        <div>
+          <strong style="font-size:13px;">Resume PDF (auto-attached to file upload inputs)</strong>
+          <div id="resume-info" style="font-size:12px;color:#94a3b8;margin-top:3px;">No resume stored yet.</div>
+        </div>
+        <input id="resume-input" type="file" accept=".pdf,.doc,.docx">
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-save">Save Profile</button>
+        <span class="toast" id="save-toast"></span>
+      </div>
+    </form>
+
+    <div class="history">
+      <h2>Tracked Applications (<span id="applied-total">0</span>)</h2>
+      <div id="applied-list"></div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

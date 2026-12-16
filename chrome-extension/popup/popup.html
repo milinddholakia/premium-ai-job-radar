@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Apex GenAI Auto-Fill</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 14px;
+      background: #0b0f19;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .meta-row strong { color: #e2e8f0; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      min-height: 15px;
+    }
+    .status.ok { color: #34d399; }
+    .status.err { color: #fb7185; }
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    a { color: #818cf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">Apex GenAI Copilot</div>
+    <span class="badge" id="applied-count">0 Applied</span>
+  </div>
+
+  <div class="card">
+    <div class="meta-row"><span>Candidate</span><strong id="profile-name">Not configured</strong></div>
+    <div class="meta-row"><span>Resume PDF</span><strong id="resume-status">Missing</strong></div>
+    <div class="meta-row"><span>Target Bracket</span><strong>7–9 YOE · ₹50 LPA+</strong></div>
+  </div>
+
+  <button type="button" class="btn btn-primary" id="btn-autofill">Auto-Fill Current Tab</button>
+  <button type="button" class="btn btn-success" id="btn-mark-applied">Mark Current Page Applied</button>
+  <button type="button" class="btn btn-secondary" id="btn-open-options">Configure Profile &amp; Upload Resume PDF</button>
+
+  <div class="status" id="status-msg">Open any Greenhouse, Lever, or Ashby job form and click Auto-Fill.</div>
+
+  <div class="links">
+    <a href="https://milinddholakia.github.io/premium-ai-job-radar/" target="_blank" rel="noopener noreferrer">GitHub Pages Radar</a>
+    <a href="http://localhost:5050" target="_blank" rel="noopener noreferrer">Local Dashboard</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

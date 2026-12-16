@@ -20,6 +20,7 @@ Output: daily_premium_ai_jobs.md
 
 import json
 import re
+import sys
 import logging
 import urllib.request
 import urllib.parse
@@ -94,70 +95,85 @@ TITLE_BLOCKLIST_TOKENS = [
 
 # ---------------------------------------------------------------------------
 # Greenhouse board slugs (public API: boards-api.greenhouse.io)
+# Audited live boards only (zero dead 404 slugs)
 # ---------------------------------------------------------------------------
 GREENHOUSE_COMPANIES: dict[str, str] = {
-    # Big Tech / Platform
-    "Stripe": "stripe",
-    "Databricks": "databricks",
-    "OpenAI": "openai",
+    # AI & Data Platforms
     "Anthropic": "anthropic",
-    "NVIDIA": "nvidia",
-    "Atlassian": "atlassian",
-    "Salesforce": "salesforce",
-    "ServiceNow": "servicenow",
-    "Adobe": "adobe",
-    "Uber": "uber",
-    "Notion": "notion",
-    "Figma": "figma",
-    "Cloudflare": "cloudflare",
-    "Twilio": "twilio",
-    "Elastic": "elastic",
-    "Confluent": "confluent",
-    "Snowflake": "snowflakecomputing",
-    "Datadog": "datadoghq",
+    "Databricks": "databricks",
+    "Scale AI": "scaleai",
+    "Glean": "gleanwork",
+    "Snorkel AI": "snorkelai",
     "MongoDB": "mongodb",
-    "HashiCorp": "hashicorp",
-    "Cohere": "cohere",
-    # India premium product / fintech
-    "Razorpay": "razorpay",
-    "Dream11": "dream11",
-    "Swiggy": "swiggy",
-    "Flipkart": "flipkart",
-    "Meesho": "meesho",
-    "Postman": "postman",
-    "Freshworks": "freshworks",
-    "BrowserStack": "browserstack",
-    "Harness": "harness",
-    "Hasura": "hasura",
-    # Fintech (global)
-    "Square": "squareup",
-    "Plaid": "plaid",
+    "Elastic": "elastic",
+    "Datadog": "datadog",
+    "Observe.AI": "observeai",
+    # Cloud / Infra / SaaS
+    "Cloudflare": "cloudflare",
+    "Vercel": "vercel",
+    "Figma": "figma",
+    "Twilio": "twilio",
+    "Airtable": "airtable",
+    "Intercom": "intercom",
+    "Dropbox": "dropbox",
+    "Druva": "druva",
+    "Zenoti": "zenoti",
+    "Zscaler": "zscaler",
+    "Rubrik": "rubrik",
+    "Okta": "okta",
+    "Deliveroo": "deliveroo",
+    # Fintech & Product (India + Global)
+    "Stripe": "stripe",
+    "Coinbase": "coinbase",
+    "Groww": "groww",
+    "Wise": "wise",
     "Brex": "brex",
     "Affirm": "affirm",
     "Robinhood": "robinhood",
     "Ramp": "ramp",
-    "Coinbase": "coinbase",
+    "Block": "block",
+    "Chime": "chime",
+    "Lyft": "lyft",
+}
+
+# ---------------------------------------------------------------------------
+# Ashby board slugs (public API: api.ashbyhq.com/posting-api/job-board)
+# Direct company application URLs (.../application)
+# ---------------------------------------------------------------------------
+ASHBY_COMPANIES: dict[str, str] = {
+    "OpenAI": "openai",
+    "Perplexity": "perplexity",
+    "Sarvam AI": "sarvam",
+    "Cohere": "cohere",
+    "LangChain": "langchain",
+    "ElevenLabs": "elevenlabs",
+    "Sierra": "sierra",
+    "Harvey": "harvey",
+    "Cognition": "cognition",
+    "Baseten": "baseten",
+    "Modal": "modal",
+    "Pinecone": "pinecone",
+    "Weaviate": "weaviate",
+    "Writer": "writer",
+    "Vapi": "vapi",
+    "LiveKit": "livekit",
+    "Composio": "composio",
+    "Replit": "replit",
+    "Linear": "linear",
+    "Notion": "notion",
+    "Snowflake": "snowflake",
+    "Supabase": "supabase",
 }
 
 # ---------------------------------------------------------------------------
 # Lever posting slugs (public API: api.lever.co)
 # ---------------------------------------------------------------------------
 LEVER_COMPANIES: dict[str, str] = {
-    "PhonePe": "phonepe",
     "CRED": "cred",
-    "Groww": "groww-in",
     "Paytm": "paytm",
-    "Zomato": "zomato",
-    "CureFit": "curefit",
-    "Lenskart": "lenskart",
-    "Ola": "olacabs",
-    "Jupiter": "jupiter-2",
-    "Slice": "sliceit",
-    "Upstox": "upstox",
-    "Smallcase": "smallcase",
-    "Niyo": "niyo",
-    "Fi.Money": "epifi",
-    "Zepto": "zeptonow",
+    "Meesho": "meesho",
+    "Palantir": "palantir",
+    "Zoox": "zoox",
 }
 
 
@@ -284,11 +300,34 @@ def is_blocked_company(name: str) -> bool:
     return any(tok in n for tok in COMPANY_BLOCKLIST_TOKENS)
 
 
+INDIA_LOCATION_TOKENS = [
+    "india", "bengaluru", "bangalore", "mumbai", "pune", "hyderabad",
+    "gurgaon", "gurugram", "noida", "delhi", "ncr", "chennai", "kolkata",
+]
+
+_FOREIGN_LOCKED_RE = re.compile(
+    r"\b(?:us|usa|u\.s\.|united states|north america|amer|san francisco|new york|nyc|"
+    r"seattle|boston|austin|washington|chicago|los angeles|denver|colorado|atlanta|"
+    r"miami|dallas|canada|toronto|montreal|vancouver|uk|u\.k\.|united kingdom|london|"
+    r"europe|emea|latam|brazil|s[aã]o paulo|mexico|germany|berlin|munich|france|paris|"
+    r"ireland|dublin|netherlands|amsterdam|spain|madrid|poland|sweden|stockholm|"
+    r"norway|oslo|denmark|copenhagen|finland|helsinki|switzerland|zurich|italy|milan|"
+    r"portugal|lisbon|belgium|brussels|austria|vienna|czech|prague|romania|"
+    r"australia|sydney|melbourne|singapore|dubai|united arab emirates|saudi arabia|"
+    r"japan|tokyo|korea|seoul|israel|tel aviv)\b|,\s*(?:ca|ny|tx|wa|ma|il|co|va|ga|fl|nc|or|az|pa)\b",
+    re.I,
+)
+
+
 def is_target_location(loc: str) -> bool:
     if not loc:
         return True  # keep unknowns – might be remote
     l = loc.lower()
-    return any(tok in l for tok in TARGET_LOCATIONS_LOOSE)
+    if any(tok in l for tok in INDIA_LOCATION_TOKENS):
+        return True
+    if any(tok in l for tok in ("remote", "anywhere", "global", "worldwide")):
+        return not bool(_FOREIGN_LOCKED_RE.search(l))
+    return False
 
 
 def is_experience_aligned(title: str, text: str = "") -> bool:
@@ -472,7 +511,74 @@ def search_lever(display_name: str, lever_slug: str) -> list[JobListing]:
 
 
 # ---------------------------------------------------------------------------
-# Source: LinkedIn (public guest API – no auth)
+# Source: Ashby (public API: api.ashbyhq.com)
+# ---------------------------------------------------------------------------
+
+def search_ashby(display_name: str, board_slug: str) -> list[JobListing]:
+    url = f"https://api.ashbyhq.com/posting-api/job-board/{board_slug}?includeCompensation=true"
+    logging.info("  Ashby      %-18s (%s)", display_name, board_slug)
+
+    data = http_get(url)
+    if not data or not isinstance(data, dict):
+        return []
+
+    results: list[JobListing] = []
+    for job in data.get("jobs", []):
+        if job.get("isListed") is False:
+            continue
+
+        title = job.get("title", "")
+        if not is_relevant_title(title):
+            continue
+
+        primary_loc = job.get("location") or ""
+        secondary = [
+            s.get("location", "") for s in (job.get("secondaryLocations") or [])
+            if isinstance(s, dict) and s.get("location")
+        ]
+        loc_parts = [p for p in [primary_loc, *secondary] if p]
+        if job.get("isRemote") and "remote" not in " ".join(loc_parts).lower():
+            loc_parts.append("Remote")
+        loc_str = ", ".join(dict.fromkeys(loc_parts)) or "Remote / Unspecified"
+
+        if not is_target_location(loc_str):
+            continue
+
+        desc = job.get("descriptionPlain") or _html_to_text(job.get("descriptionHtml") or "")
+        if not is_experience_aligned(title, desc):
+            continue
+
+        comp_obj = job.get("compensation") or {}
+        comp = (
+            comp_obj.get("compensationTierSummary")
+            or comp_obj.get("scrapeableCompensationSalarySummary")
+            or extract_compensation(desc)
+        )
+
+        apply_url = job.get("applyUrl") or job.get("jobUrl") or ""
+        if not apply_url:
+            continue
+
+        published = (job.get("publishedAt") or "")[:10]
+
+        listing = JobListing(
+            title=title,
+            company=display_name,
+            location=loc_str,
+            apply_link=apply_url,
+            compensation=comp,
+            source="Ashby",
+            posted_date=published,
+            description_snippet=desc[:200],
+        )
+        if listing.quality_score() >= 5:
+            results.append(listing)
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Source: LinkedIn (public guest API – optional, off by default)
 # ---------------------------------------------------------------------------
 
 def search_linkedin(role: str, geo: str = "India") -> list[JobListing]:
@@ -673,6 +779,18 @@ def main():
         except Exception as exc:
             logging.error("    ✗ %s: %s", name, exc)
 
+    # ---- Ashby ----
+    logging.info("--- Ashby ATS (%d companies) ---", len(ASHBY_COMPANIES))
+    for name, slug in ASHBY_COMPANIES.items():
+        try:
+            found = search_ashby(name, slug)
+            all_jobs.extend(found)
+            if found:
+                logging.info("    → %d jobs from %s", len(found), name)
+            time.sleep(0.3)
+        except Exception as exc:
+            logging.error("    ✗ %s: %s", name, exc)
+
     # ---- Lever ----
     logging.info("--- Lever ATS (%d companies) ---", len(LEVER_COMPANIES))
     for name, slug in LEVER_COMPANIES.items():
@@ -685,17 +803,20 @@ def main():
         except Exception as exc:
             logging.error("    ✗ %s: %s", name, exc)
 
-    # ---- LinkedIn ----
-    logging.info("--- LinkedIn guest search ---")
-    for role in SEARCH_ROLES[:6]:
-        try:
-            found = search_linkedin(role)
-            all_jobs.extend(found)
-            if found:
-                logging.info("    → %d jobs for '%s'", len(found), role)
-            time.sleep(1.5)
-        except Exception as exc:
-            logging.error("    ✗ LinkedIn '%s': %s", role, exc)
+    # ---- LinkedIn (opt-in via --include-linkedin to avoid LinkedIn redirects) ----
+    if "--include-linkedin" in sys.argv:
+        logging.info("--- LinkedIn guest search (explicitly enabled) ---")
+        for role in SEARCH_ROLES[:6]:
+            try:
+                found = search_linkedin(role)
+                all_jobs.extend(found)
+                if found:
+                    logging.info("    → %d jobs for '%s'", len(found), role)
+                time.sleep(1.5)
+            except Exception as exc:
+                logging.error("    ✗ LinkedIn '%s': %s", role, exc)
+    else:
+        logging.info("--- LinkedIn skipped (100%% direct company/ATS mode) ---")
 
     # ---- De-dup & report ----
     all_jobs = deduplicate(all_jobs)

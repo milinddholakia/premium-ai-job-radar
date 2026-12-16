@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Apex GenAI Auto-Fill Copilot",
+  "version": "1.0.0",
+  "description": "One-click form auto-fill and resume upload on Greenhouse, Lever, Ashby, Workday, and company career portals for Apex GenAI Job Radar.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Apex GenAI Auto-Fill",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://boards.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://*.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://jobs.smartrecruiters.com/*",
+    "https://stripe.com/*",
+    "https://*.databricks.com/*",
+    "https://www.coinbase.com/*",
+    "https://www.mongodb.com/*",
+    "https://jobs.dropbox.com/*",
+    "https://www.rubrik.com/*",
+    "https://careers.datadoghq.com/*",
+    "https://www.okta.com/*",
+    "https://www.observe.ai/*",
+    "https://www.zscaler.com/*",
+    "https://www.zenoti.com/*",
+    "https://vercel.com/*",
+    "https://milinddholakia.github.io/*",
+    "http://localhost:5050/*",
+    "http://127.0.0.1:5050/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://*.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://jobs.smartrecruiters.com/*",
+        "https://stripe.com/jobs/*",
+        "https://*.databricks.com/company/careers/*",
+        "https://www.coinbase.com/careers/*",
+        "https://www.mongodb.com/careers/*",
+        "https://jobs.dropbox.com/*",
+        "https://www.rubrik.com/*",
+        "https://careers.datadoghq.com/*",
+        "https://www.okta.com/*",
+        "https://www.observe.ai/*",
+        "https://www.zscaler.com/*",
+        "https://www.zenoti.com/*",
+        "https://vercel.com/careers/*"
+      ],
+      "js": ["content/autofill.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://milinddholakia.github.io/premium-ai-job-radar/*",
+        "http://localhost:5050/*",
+        "http://127.0.0.1:5050/*"
+      ],
+      "js": ["content/dashboard-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
