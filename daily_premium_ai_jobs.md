@@ -1,7 +1,7 @@
 # 🎯 Daily Premium AI Jobs Report
 
-**Scan Date:** Thursday, December 17, 2026 at 04:54 AM IST  
-**Total Listings:** 39  
+**Scan Date:** Thursday, December 17, 2026 at 09:04 AM IST  
+**Total Listings:** 36  
 **Target Roles:** GenAI Developer · Applied AI Engineer · RAG Architect  
 **Locations:** Mumbai · Bengaluru · Remote (India)  
 **Experience:** 7–9 years max (Strictly excludes 10+ YOE) · ₹50 LPA+ target  
@@ -13,7 +13,7 @@
 | Source | Jobs Found |
 |--------|-----------|
 | Ashby | 9 |
-| Greenhouse | 22 |
+| Greenhouse | 19 |
 | Lever | 8 |
 
 ## ⭐ Top Picks (highest relevance)
@@ -52,11 +52,11 @@
 
 ### 5. Specialist Solutions Architect - AI/ML
 - **Company:** Databricks
-- **Location:** Mumbai, India
+- **Location:** Bengaluru, India
 - **Compensation:** Not disclosed
 - **Source:** Greenhouse
 - **Posted:** 2026-12-15
-- 🔗 **[Apply Now](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002)**
+- 🔗 **[Apply Now](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002)**
 
 ### 6. Staff Machine Learning Engineer (L4)
 - **Company:** Twilio
@@ -84,7 +84,7 @@
 | 2 | Applied AI Architect, Beneficial Deployment | Anthropic | Bangalore, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5486776008) |
 | 3 | Applied AI Engineer | OpenAI | Delhi, India, Mumbai, India, Bangalore - Remote | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application) |
 | 4 | Storage Platform Engineer | Supabase | Remote, Global | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e/application) |
-| 5 | Specialist Solutions Architect - AI/ML | Databricks | Mumbai, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002) |
+| 5 | Specialist Solutions Architect - AI/ML | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002) |
 | 6 | Staff Machine Learning Engineer (L4) | Twilio | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8258593) |
 | 7 | Principal Data Scientist | Meesho | Bangalore, Karnataka | Not disclosed | Lever | [Apply](https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358/apply) |
 | 8 | Data Scientist III (Team- Valmo) | Meesho | Bangalore, Karnataka | rs, L | Lever | [Apply](https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5/apply) |
@@ -100,25 +100,22 @@
 | 18 | Senior ML & AI Technical Solutions Engineer  | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002) |
 | 19 | Solutions Architect - Communications, Media, … | Databricks | Remote - Pennsylvania | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8755482002) |
 | 20 | Lead - AI Data Intelligence (ETL,Azure, SQL, … | Zenoti | Hyderabad, Telangana, India | rs, l | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004525003) |
-| 21 | Senior AI Business Process Analyst (Partner/C… | Zscaler | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5127087007) |
-| 22 | Sr. Software Development Engineer - Java/ Age… | Zscaler | Bangalore, IND | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5267221007) |
-| 23 | Staff AI Business Process Analyst, Go To Mark… | Zscaler | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5167455007) |
-| 24 | Senior Sales Engineer, Mumbai | Rubrik | Mumbai | Not disclosed | Greenhouse | [Apply](https://www.rubrik.com/company/careers/departments/job.8403210?gh_jid=8403210) |
-| 25 | Senior Product Designer, AI | Okta | Bengaluru | Not disclosed | Greenhouse | [Apply](https://www.okta.com/company/careers/job-listing/?gh_jid=8468181) |
-| 26 | Data Scientist, Evaluations | Sarvam AI | Delhi | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/7c42207a-bb56-413c-839f-9ad692df840e/application) |
-| 27 | Embedded Data Scientist | Sarvam AI | Delhi | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6/application) |
-| 28 | Machine Learning Operations Engineer | Sarvam AI | Delhi | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application) |
-| 29 | Team Leader-LRM- Mumbai | Paytm | Mumbai, Maharashtra | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/825b704f-6933-4280-aa75-0f2095078077/apply) |
-| 30 | Security Architect - AI-Powered Security Engi… | Meesho | Bangalore, Karnataka | Not disclosed | Lever | [Apply](https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975/apply) |
-| 31 | Enterprise Sales Specialist, Document AI | Sarvam AI | Bengaluru | rs, l | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/bb8bcab4-3981-4b0b-b03f-100fb3d52c31/application) |
-| 32 | Senior Software Engineer, AI Framework Integr… | MongoDB | Gurugram | Not disclosed | Greenhouse | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8107301) |
-| 33 | Lead Engineer - Full Stack (AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7825552003) |
-| 34 | Lead Product Manager(SaaS + AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7806709003) |
-| 35 | Senior Software Engineer - .NET + AI | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004504003) |
-| 36 | Senior Software Engineer - Python, Data Engin… | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004516003) |
-| 37 | Senior AI Platform Engineer | Zscaler | Pune, IND | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5278563007) |
-| 38 | Lead Security Engineer (Data Protection)- PML | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/1b0de79c-1e07-4719-8afc-e0a3d117753e/apply) |
-| 39 | Team Leader-LRM- Chennai | Paytm | Chennai, Tamil Nadu | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/5afeb19c-96d4-4389-b9fd-03781311529a/apply) |
+| 21 | Sr. Software Development Engineer - Java/ Age… | Zscaler | Bangalore, IND | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zscaler/jobs/5267221007) |
+| 22 | Senior Sales Engineer, Mumbai | Rubrik | Mumbai | Not disclosed | Greenhouse | [Apply](https://www.rubrik.com/company/careers/departments/job.8403210?gh_jid=8403210) |
+| 23 | Senior Product Designer, AI | Okta | Bengaluru | Not disclosed | Greenhouse | [Apply](https://www.okta.com/company/careers/job-listing/?gh_jid=8468181) |
+| 24 | Data Scientist, Evaluations | Sarvam AI | Delhi | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/7c42207a-bb56-413c-839f-9ad692df840e/application) |
+| 25 | Embedded Data Scientist | Sarvam AI | Delhi | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6/application) |
+| 26 | Machine Learning Operations Engineer | Sarvam AI | Delhi | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698/application) |
+| 27 | Team Leader-LRM- Mumbai | Paytm | Mumbai, Maharashtra | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/825b704f-6933-4280-aa75-0f2095078077/apply) |
+| 28 | Security Architect - AI-Powered Security Engi… | Meesho | Bangalore, Karnataka | Not disclosed | Lever | [Apply](https://jobs.lever.co/meesho/f2de8c5f-1636-428d-aaea-af1400142975/apply) |
+| 29 | Enterprise Sales Specialist, Document AI | Sarvam AI | Bengaluru | rs, l | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/bb8bcab4-3981-4b0b-b03f-100fb3d52c31/application) |
+| 30 | Senior Software Engineer, AI Framework Integr… | MongoDB | Gurugram | Not disclosed | Greenhouse | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8107301) |
+| 31 | Lead Engineer - Full Stack (AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7825552003) |
+| 32 | Lead Product Manager(SaaS + AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7806709003) |
+| 33 | Senior Software Engineer - .NET + AI | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004504003) |
+| 34 | Senior Software Engineer - Python, Data Engin… | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004516003) |
+| 35 | Lead Security Engineer (Data Protection)- PML | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/1b0de79c-1e07-4719-8afc-e0a3d117753e/apply) |
+| 36 | Team Leader-LRM- Chennai | Paytm | Chennai, Tamil Nadu | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/5afeb19c-96d4-4389-b9fd-03781311529a/apply) |
 
 ---
-*Generated by Premium AI Job Scanner v1.0 · 2026-12-17 04:54 IST*
+*Generated by Premium AI Job Scanner v1.0 · 2026-12-17 09:04 IST*
