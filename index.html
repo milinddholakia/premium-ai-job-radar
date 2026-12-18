@@ -877,6 +877,14 @@
     async function launchCopilotUrl(url, title = '', company = '', source = 'ATS') {
       if (!url || !url.trim()) { alert('Please enter a valid job URL.'); return; }
       const targetUrl = url.trim();
+
+      // If user pasted a multi-job search page (e.g. ibm.com/in-en/careers/search?...), extract all matching jobs first
+      if (/\/careers\/search|\/search-jobs/i.test(targetUrl)) {
+        document.getElementById('finder-query').value = targetUrl;
+        await runCompanyFinder();
+        return;
+      }
+
       const preferExt = document.getElementById('copilot-prefer-ext')?.checked;
       const extReady = window.__apexExtReady || document.documentElement.dataset.apexExtReady === 'true';
 

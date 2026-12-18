@@ -296,6 +296,93 @@ def _fetch_lever_board(
     return careers_url, len(data), matched
 
 
+def _fetch_ibm_careers(
+    raw_url: Optional[str] = None,
+    keywords: str = "",
+    location: str = "",
+    respect_yoe: bool = True,
+) -> tuple[str, int, list[dict]]:
+    careers_url = raw_url or "https://www.ibm.com/in-en/careers/search"
+    must_filters: list[dict] = []
+    search_q = ""
+
+    if raw_url:
+        parsed = urllib.parse.urlparse(raw_url)
+        qs = urllib.parse.parse_qs(parsed.query)
+        if qs.get("q"):
+            search_q = qs["q"][0]
+        for k, vals in qs.items():
+            m = re.match(r"^(field_keyword_\d+)", k)
+            if m and vals:
+                field_name = m.group(1)
+                if len(vals) == 1:
+                    must_filters.append({"term": {field_name: vals[0]}})
+                else:
+                    must_filters.append({"terms": {field_name: vals}})
+
+    if not search_q and keywords:
+        search_q = keywords.split(",")[0].strip()
+    if location and not any("field_keyword_05" in str(f) for f in must_filters):
+        if "india" in location.lower():
+            must_filters.append({"term": {"field_keyword_05": "India"}})
+
+    payload: dict = {
+        "appId": "careers",
+        "scopes": ["careers2"],
+        "_source": [
+            "title", "url", "description",
+            "field_keyword_05", "field_keyword_08", "field_keyword_18", "field_keyword_19",
+        ],
+        "size": 40,
+        "from": 0,
+    }
+    if search_q:
+        payload["query"] = {
+            "bool": {
+                "must": [{
+                    "simple_query_string": {
+                        "query": search_q,
+                        "fields": [
+                            "keywords^1", "body^1", "url^2", "description^2",
+                            "h1s_content^2", "title^3", "field_text_01",
+                        ],
+                    }
+                }]
+            }
+        }
+    if must_filters:
+        payload["post_filter"] = {"bool": {"must": must_filters}}
+
+    data = http_post("https://www-api.ibm.com/search/api/v2", payload, timeout=12)
+    if not data or not isinstance(data, dict):
+        return careers_url, 0, []
+
+    hits_obj = data.get("hits") or {}
+    total = int((hits_obj.get("total") or {}).get("value") or 0)
+    matched: list[dict] = []
+
+    for h in hits_obj.get("hits", []):
+        src = h.get("_source") or {}
+        title = src.get("title") or ""
+        desc = src.get("description") or ""
+        loc = src.get("field_keyword_19") or src.get("field_keyword_05") or "Unspecified"
+        job_url = src.get("url") or careers_url
+        listing = JobListing(
+            title=title,
+            company="IBM",
+            location=loc,
+            apply_link=job_url,
+            compensation=extract_compensation(desc),
+            source="IBM Careers",
+            posted_date="",
+            description_snippet=desc[:220],
+        )
+        if _match_filters(listing, keywords, location, respect_yoe, desc):
+            matched.append(_serialize_job(listing, len(matched)))
+
+    return careers_url, total, matched
+
+
 def _fetch_smartrecruiters_board(
     company_name: str,
     slug: str,
@@ -456,6 +543,18 @@ def find_company_careers(
 
     # 1. Direct URL input
     if q.startswith("http://") or q.startswith("https://"):
+        if "ibm.com" in q.lower() and "career" in q.lower():
+            c_url, total, jobs = _fetch_ibm_careers(q, keywords, location, respect_yoe)
+            return {
+                "ok": True,
+                "company": "IBM",
+                "careers_url": c_url,
+                "ats_type": "IBM Careers API",
+                "total_on_board": total,
+                "filtered_count": len(jobs),
+                "jobs": jobs,
+            }
+
         parsed = _parse_direct_ats_url(q)
         if not parsed:
             return {
@@ -493,6 +592,18 @@ def find_company_careers(
 
     # 2. Known company lookup (case-insensitive)
     ql = q.lower()
+    if ql == "ibm" or "ibm " in ql:
+        c_url, total, jobs = _fetch_ibm_careers(None, keywords, location, respect_yoe)
+        return {
+            "ok": True,
+            "company": "IBM",
+            "careers_url": c_url,
+            "ats_type": "IBM Careers API",
+            "total_on_board": total,
+            "filtered_count": len(jobs),
+            "jobs": jobs,
+        }
+
     if "kaiser" in ql:
         kw_query = (keywords.split(",")[0].strip() if keywords else "") or "AI"
         raw_kp = search_kaiser_permanente(kw_query, respect_location=False, apply_quality_gate=False)

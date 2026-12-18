@@ -296,6 +296,49 @@ def _cdp_is_available(port: int = 9222) -> bool:
         return False
 
 
+def _handle_ibm_entry(page: Page) -> None:
+    """On an IBM JobDetail page, click Apply to reach the application form."""
+    for selector in (
+        'a[href*="ApplicationMethods"]',
+        'a:has-text("Apply now")',
+        'button:has-text("Apply now")',
+        'a:has-text("Apply")',
+        'button:has-text("Apply")',
+    ):
+        try:
+            btn = page.locator(selector).first
+            if btn.is_visible(timeout=2500):
+                btn.click()
+                page.wait_for_timeout(1500)
+                return
+        except Exception:
+            continue
+
+
+def _is_search_listing_url(url: str) -> bool:
+    u = url.lower()
+    return any(tok in u for tok in ("/careers/search", "/search-jobs"))
+
+
+def _show_copilot_banner(page: Page, text: str) -> None:
+    try:
+        page.evaluate(
+            """(msg) => {
+              let el = document.getElementById('apex-copilot-banner');
+              if (!el && document.body) {
+                el = document.createElement('div');
+                el.id = 'apex-copilot-banner';
+                el.style.cssText = 'position:fixed;top:14px;right:14px;z-index:2147483647;background:rgba(15,23,42,0.95);color:#e2e8f0;border:1px solid #6366f1;border-radius:10px;padding:9px 14px;font:600 12px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.35);max-width:360px;';
+                document.body.appendChild(el);
+              }
+              if (el) el.textContent = '🤖 Apex Co-Pilot: ' + msg;
+            }""",
+            text,
+        )
+    except Exception:
+        pass
+
+
 def run_copilot(urls: list[str], title: str = "", company: str = "", source: str = "ATS") -> None:
     if not urls:
         save_status("error", "No job URLs provided.")
@@ -357,41 +400,52 @@ def run_copilot(urls: list[str], title: str = "", company: str = "", source: str
             if "myworkdayjobs.com" in url.lower():
                 save_status("workday_entry", f"[{idx}/{len(urls)}] Preparing Workday application...", url)
                 _handle_workday_entry(page, profile)
+            elif "careers.ibm.com" in url.lower():
+                save_status("ibm_entry", f"[{idx}/{len(urls)}] Opening IBM application form...", url)
+                _handle_ibm_entry(page)
 
-            # Periodic step watcher: fills current frame + any subsequent wizard steps (e.g. Workday pages 1..5)
-            save_status(
-                "prefilling",
-                f"[{idx}/{len(urls)}] Auto-filling fields. Review & click Submit in Chrome (close tab/window when finished).",
-                url,
-            )
+            if _is_search_listing_url(url):
+                msg = "This is a careers search page — click into any job & press Apply. Co-Pilot is watching all tabs and will auto-fill the form!"
+                save_status("waiting_for_job", msg, url)
+                _show_copilot_banner(page, msg)
+            else:
+                save_status(
+                    "prefilling",
+                    f"[{idx}/{len(urls)}] Auto-filling fields. Review & click Submit (close window when done).",
+                    url,
+                )
             record_applied(url, title=title, company=company, source=source, status="opened_prefilled")
 
-            last_url = ""
-            last_step_sig = ""
-            while not page.is_closed():
-                try:
-                    cur_url = page.url
-                    step_sig = ""
+            seen_states: dict[int, tuple[str, str]] = {}
+            while len(context.pages) > 0 and any(not pg.is_closed() for pg in context.pages):
+                for pg in list(context.pages):
+                    if pg.is_closed():
+                        continue
                     try:
-                        step_sig = page.evaluate(
+                        cur_url = pg.url
+                        step_sig = pg.evaluate(
                             "() => (document.querySelector('[data-automation-id=\"pageHeaderTitle\"], h1, h2')?.innerText || '') + '|' + document.querySelectorAll('input,textarea,select').length"
                         )
+                        pg_key = id(pg)
+                        if seen_states.get(pg_key) != (cur_url, step_sig):
+                            seen_states[pg_key] = (cur_url, step_sig)
+                            if _is_search_listing_url(cur_url):
+                                _show_copilot_banner(pg, "Search page opened — click a job & Apply; Co-Pilot will auto-fill the opened tab!")
+                            else:
+                                filled, resume_ok = _fill_all_frames(pg, profile)
+                                if filled > 0 or resume_ok:
+                                    msg = f"Pre-filled {filled} field(s){' + Resume PDF' if resume_ok else ''}. Review & click Submit!"
+                                    save_status(
+                                        "ready_for_review",
+                                        msg,
+                                        cur_url,
+                                        {"filled": filled, "resume_attached": resume_ok},
+                                    )
+                                    _show_copilot_banner(pg, msg)
+                                else:
+                                    _show_copilot_banner(pg, "Watching form — click Apply on this role if form isn't open yet.")
                     except Exception:
-                        pass
-
-                    if cur_url != last_url or step_sig != last_step_sig:
-                        filled, resume_ok = _fill_all_frames(page, profile)
-                        last_url = cur_url
-                        last_step_sig = step_sig
-                        if filled > 0 or resume_ok:
-                            save_status(
-                                "ready_for_review",
-                                f"Pre-filled {filled} field(s){' + Resume PDF' if resume_ok else ''}. Review and click Submit in Chrome!",
-                                cur_url,
-                                {"filled": filled, "resume_attached": resume_ok},
-                            )
-                except Exception:
-                    break
+                        continue
                 time.sleep(1.5)
 
             # Open a fresh tab for the next URL if more remain in queue
