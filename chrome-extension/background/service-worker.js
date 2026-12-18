@@ -54,8 +54,12 @@ function normalizeUrl(rawUrl) {
   try {
     const u = new URL(rawUrl);
     u.hash = '';
-    let clean = u.origin + u.pathname.replace(/\/+$/, '');
-    // Normalize Ashby /application suffix so jobUrl and applyUrl match cleanly
+    let clean =
+      u.origin +
+      u.pathname
+        .replace(/^\/[a-z]{2}-[A-Z]{2}\//, '/')
+        .replace(/\/+$/, '');
+    // Normalize Ashby /application and Lever/Workday /apply suffixes
     clean = clean.replace(/\/application$/, '').replace(/\/apply$/, '');
     return clean;
   } catch {

@@ -6,34 +6,46 @@
     try {
       const u = new URL(rawUrl);
       u.hash = '';
-      return u.origin + u.pathname.replace(/\/+$/, '').replace(/\/application$/, '').replace(/\/apply$/, '');
+      let path = u.pathname
+        .replace(/^\/[a-z]{2}-[A-Z]{2}\//, '/')
+        .replace(/\/+$/, '')
+        .replace(/\/application$/, '')
+        .replace(/\/apply$/, '');
+      return u.origin + path;
     } catch {
       return (rawUrl || '').split('#')[0].split('?')[0].replace(/\/+$/, '');
     }
   }
 
-  async function syncAppliedToPage() {
-    try {
-      const { appliedJobs = {} } = await chrome.storage.local.get('appliedJobs');
-      window.postMessage({ type: 'APEX_EXT_APPLIED_SYNC', appliedJobs }, window.location.origin);
+  let cachedApplied = {};
 
-      // Also annotate anchor tags directly as a resilient visual indicator
-      const links = Array.from(document.querySelectorAll('a[href]'));
-      await new Promise((resolve) =>
-        requestAnimationFrame(() => {
-          for (const a of links) {
-            const norm = normalizeUrl(a.href);
-            if (appliedJobs[norm]) {
-              a.dataset.apexApplied = 'true';
-              if (!a.textContent.includes('Applied')) {
-                const span = a.querySelector('span');
-                if (span) span.textContent = 'Applied ✓ (Re-open)';
-              }
+  async function annotateLinks(appliedJobs) {
+    const links = Array.from(document.querySelectorAll('a[href]'));
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => {
+        for (const a of links) {
+          const norm = normalizeUrl(a.href);
+          if (appliedJobs[norm]) {
+            a.dataset.apexApplied = 'true';
+            if (!a.textContent.includes('Applied')) {
+              const span = a.querySelector('span');
+              if (span) span.textContent = 'Applied ✓ (Re-open)';
             }
           }
-          resolve();
-        })
-      );
+        }
+        resolve();
+      })
+    );
+  }
+
+  async function syncAppliedToPage(postToPage = true) {
+    try {
+      const { appliedJobs = {} } = await chrome.storage.local.get('appliedJobs');
+      cachedApplied = appliedJobs;
+      if (postToPage) {
+        window.postMessage({ type: 'APEX_EXT_APPLIED_SYNC', appliedJobs }, window.location.origin);
+      }
+      await annotateLinks(appliedJobs);
     } catch (err) {
       console.warn('Dashboard sync error:', err.message);
     }
@@ -41,18 +53,22 @@
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName === 'local' && changes.appliedJobs) {
-      syncAppliedToPage();
+      syncAppliedToPage(true);
     }
   });
 
-  // Re-sync when dashboard filters re-render the job list
+  // Annotate newly rendered anchors without re-posting APEX_EXT_APPLIED_SYNC (avoids render loop)
   const observer = new MutationObserver(() => {
     clearTimeout(window.__apexSyncTimer);
-    window.__apexSyncTimer = setTimeout(syncAppliedToPage, 250);
+    window.__apexSyncTimer = setTimeout(() => {
+      annotateLinks(cachedApplied);
+    }, 150);
   });
 
-  const container = document.getElementById('jobs-container') || document.body;
-  observer.observe(container, { childList: true, subtree: false });
+  for (const id of ['jobs-container', 'finder-results']) {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el, { childList: true, subtree: false });
+  }
 
   window.addEventListener('message', async (event) => {
     if (event.source !== window || !event.data) return;
@@ -61,5 +77,5 @@
     }
   });
 
-  syncAppliedToPage();
+  syncAppliedToPage(true);
 })();

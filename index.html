@@ -408,7 +408,7 @@
       try {
         const u = new URL(rawUrl);
         u.hash = '';
-        return (u.origin + u.pathname).replace(/\/+$/, '').replace(/\/application$/, '').replace(/\/apply$/, '');
+        return (u.origin + u.pathname.replace(/^\/[a-z]{2}-[A-Z]{2}\//, '/')).replace(/\/+$/, '').replace(/\/application$/, '').replace(/\/apply$/, '');
       } catch {
         return (rawUrl || '').split('#')[0].split('?')[0].replace(/\/+$/, '');
       }
@@ -417,8 +417,11 @@
     window.addEventListener('message', (event) => {
       if (event.source !== window || !event.data) return;
       if (event.data.type === 'APEX_EXT_APPLIED_SYNC' && event.data.appliedJobs) {
+        const prevCount = Object.keys(appliedUrlsMap).length;
         appliedUrlsMap = { ...appliedUrlsMap, ...event.data.appliedJobs };
-        renderJobs();
+        if (Object.keys(appliedUrlsMap).length !== prevCount) {
+          renderJobs();
+        }
       }
     });
 
