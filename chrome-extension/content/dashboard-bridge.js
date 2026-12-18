@@ -38,7 +38,30 @@
     );
   }
 
+  let observer = null;
+
+  function teardownStaleBridge() {
+    delete document.documentElement.dataset.apexExtReady;
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+    window.postMessage({ type: 'APEX_EXT_INVALIDATED' }, window.location.origin);
+  }
+
+  function isContextValid() {
+    try {
+      return Boolean(typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id);
+    } catch {
+      return false;
+    }
+  }
+
   async function syncAppliedToPage(postToPage = true) {
+    if (!isContextValid()) {
+      teardownStaleBridge();
+      return;
+    }
     try {
       const { appliedJobs = {} } = await chrome.storage.local.get('appliedJobs');
       cachedApplied = appliedJobs;
@@ -47,6 +70,10 @@
       }
       await annotateLinks(appliedJobs);
     } catch (err) {
+      if (/invalidated/i.test(err?.message || '')) {
+        teardownStaleBridge();
+        return;
+      }
       console.warn('Dashboard sync error:', err.message);
     }
   }
@@ -58,7 +85,11 @@
   });
 
   // Annotate newly rendered anchors without re-posting APEX_EXT_APPLIED_SYNC (avoids render loop)
-  const observer = new MutationObserver(() => {
+  observer = new MutationObserver(() => {
+    if (!isContextValid()) {
+      teardownStaleBridge();
+      return;
+    }
     clearTimeout(window.__apexSyncTimer);
     window.__apexSyncTimer = setTimeout(() => {
       annotateLinks(cachedApplied);
@@ -74,11 +105,18 @@
 
   window.addEventListener('message', async (event) => {
     if (event.source !== window || !event.data) return;
+    if (!isContextValid()) {
+      if (event.data.type === 'APEX_EXT_OPEN_AND_AUTOFILL') {
+        teardownStaleBridge();
+        window.postMessage({ type: 'APEX_EXT_OPEN_ACK', ok: false, error: 'Extension reloaded; refresh tab.' }, window.location.origin);
+      }
+      return;
+    }
     if (event.data.type === 'APEX_PAGE_MARK_APPLIED') {
       try {
         await chrome.runtime.sendMessage({ type: 'MARK_APPLIED', payload: event.data.payload });
       } catch (err) {
-        console.warn('Mark applied error:', err.message);
+        if (/invalidated/i.test(err?.message || '')) teardownStaleBridge();
       }
     }
     if (event.data.type === 'APEX_EXT_OPEN_AND_AUTOFILL' && event.data.url) {
@@ -89,6 +127,7 @@
         });
         window.postMessage({ type: 'APEX_EXT_OPEN_ACK', ok: Boolean(res && res.ok) }, window.location.origin);
       } catch (err) {
+        if (/invalidated/i.test(err?.message || '')) teardownStaleBridge();
         window.postMessage({ type: 'APEX_EXT_OPEN_ACK', ok: false, error: err.message }, window.location.origin);
       }
     }

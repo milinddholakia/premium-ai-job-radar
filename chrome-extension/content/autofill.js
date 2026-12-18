@@ -382,9 +382,18 @@
     const closeBtn = shadow.getElementById('apex-close');
 
     fillBtn.addEventListener('click', async () => {
+      if (!chrome.runtime?.id) {
+        statusEl.textContent = 'Extension reloaded — refresh this page (Cmd+R)';
+        statusEl.className = 'status';
+        return;
+      }
       statusEl.textContent = 'Filling form fields & resume...';
       statusEl.className = 'status';
-      await chrome.runtime.sendMessage({ type: 'BROADCAST_AUTOFILL' });
+      try {
+        await chrome.runtime.sendMessage({ type: 'BROADCAST_AUTOFILL' });
+      } catch {
+        statusEl.textContent = 'Extension reloaded — refresh this page (Cmd+R)';
+      }
     });
 
     appliedBtn.addEventListener('click', async () => {

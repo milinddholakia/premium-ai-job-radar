@@ -424,6 +424,9 @@
       if (event.data.type === 'APEX_EXT_READY') {
         window.__apexExtReady = true;
       }
+      if (event.data.type === 'APEX_EXT_INVALIDATED') {
+        window.__apexExtReady = false;
+      }
       if (event.data.type === 'APEX_EXT_APPLIED_SYNC' && event.data.appliedJobs) {
         window.__apexExtReady = true;
         const prevCount = Object.keys(appliedUrlsMap).length;
