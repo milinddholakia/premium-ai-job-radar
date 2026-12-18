@@ -26,6 +26,7 @@ from premium_ai_job_scanner import (
     http_get,
     http_post,
     is_experience_aligned,
+    search_kaiser_permanente,
 )
 
 
@@ -492,6 +493,23 @@ def find_company_careers(
 
     # 2. Known company lookup (case-insensitive)
     ql = q.lower()
+    if "kaiser" in ql:
+        kw_query = (keywords.split(",")[0].strip() if keywords else "") or "AI"
+        raw_kp = search_kaiser_permanente(kw_query, respect_location=False, apply_quality_gate=False)
+        matched_kp = []
+        for job in raw_kp:
+            if _match_filters(job, keywords, location, respect_yoe):
+                matched_kp.append(_serialize_job(job, len(matched_kp)))
+        return {
+            "ok": True,
+            "company": "Kaiser Permanente",
+            "careers_url": "https://www.kaiserpermanentejobs.org/search-jobs",
+            "ats_type": "Kaiser Career Portal",
+            "total_on_board": len(raw_kp),
+            "filtered_count": len(matched_kp),
+            "jobs": matched_kp,
+        }
+
     for name, (tenant, wd, site) in WORKDAY_COMPANIES.items():
         if ql == name.lower() or ql in name.lower():
             c_url, total, jobs = _fetch_workday_board(name, tenant, wd, site, None, keywords, location, respect_yoe)

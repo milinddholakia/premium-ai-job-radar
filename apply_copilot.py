@@ -19,6 +19,7 @@ from typing import Optional
 from playwright.sync_api import Frame, Page, sync_playwright
 
 BASE_DIR = Path(__file__).resolve().parent
+EXTENSION_DIR = BASE_DIR / "chrome-extension"
 PROFILE_PATH = BASE_DIR / "candidate_profile.json"
 APPLIED_PATH = BASE_DIR / "applied_jobs.json"
 STATUS_PATH = BASE_DIR / "copilot_status.json"
@@ -286,6 +287,15 @@ def _handle_workday_entry(page: Page, profile: dict) -> None:
         _upload_resume_in_frame(page.main_frame, Path(resume_str))
 
 
+def _cdp_is_available(port: int = 9222) -> bool:
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1.5) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 def run_copilot(urls: list[str], title: str = "", company: str = "", source: str = "ATS") -> None:
     if not urls:
         save_status("error", "No job URLs provided.")
@@ -293,21 +303,46 @@ def run_copilot(urls: list[str], title: str = "", company: str = "", source: str
 
     profile = load_profile()
     BROWSER_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-    save_status("starting", f"Launching Chrome Co-Pilot for {len(urls)} job(s)...", urls[0])
+    save_status("starting", f"Launching browser Co-Pilot for {len(urls)} job(s)...", urls[0])
 
     with sync_playwright() as p:
-        launch_kwargs = dict(
-            user_data_dir=str(BROWSER_PROFILE_DIR),
-            headless=False,
-            args=["--start-maximized"],
-            no_viewport=True,
-        )
-        try:
-            context = p.chromium.launch_persistent_context(channel="chrome", **launch_kwargs)
-        except Exception:
-            context = p.chromium.launch_persistent_context(**launch_kwargs)
+        attached_cdp = False
+        if _cdp_is_available(9222):
+            try:
+                browser = p.chromium.connect_over_cdp("http://127.0.0.1:9222")
+                context = browser.contexts[0] if browser.contexts else browser.new_context()
+                page = context.new_page()
+                attached_cdp = True
+                save_status("starting", "Attached to your running Chrome session (extensions & logins active)...", urls[0])
+            except Exception:
+                attached_cdp = False
 
-        page = context.pages[0] if context.pages else context.new_page()
+        if not attached_cdp:
+            args = ["--start-maximized"]
+            if EXTENSION_DIR.exists():
+                ext_path = str(EXTENSION_DIR)
+                args.extend([
+                    f"--disable-extensions-except={ext_path}",
+                    f"--load-extension={ext_path}",
+                ])
+            launch_kwargs = dict(
+                user_data_dir=str(BROWSER_PROFILE_DIR),
+                headless=False,
+                args=args,
+                no_viewport=True,
+            )
+            # Playwright Chromium supports --load-extension; fall back to channel="chrome" if Chromium isn't installed
+            try:
+                context = p.chromium.launch_persistent_context(**launch_kwargs)
+            except Exception:
+                context = p.chromium.launch_persistent_context(
+                    user_data_dir=str(BROWSER_PROFILE_DIR),
+                    headless=False,
+                    channel="chrome",
+                    args=["--start-maximized"],
+                    no_viewport=True,
+                )
+            page = context.pages[0] if context.pages else context.new_page()
 
         for idx, url in enumerate(urls, 1):
             save_status("navigating", f"[{idx}/{len(urls)}] Opening {url}", url)
@@ -366,10 +401,11 @@ def run_copilot(urls: list[str], title: str = "", company: str = "", source: str
                 except Exception:
                     break
 
-        try:
-            context.close()
-        except Exception:
-            pass
+        if not attached_cdp:
+            try:
+                context.close()
+            except Exception:
+                pass
 
     save_status("idle", "Co-Pilot session completed.", urls[-1])
 

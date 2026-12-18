@@ -274,6 +274,10 @@
           <input id="finder-yoe-toggle" type="checkbox" checked class="rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-indigo-500">
           <span>Enforce 7–9 YOE filter (exclude junior 0–4 YOE &amp; 10+ YOE)</span>
         </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="copilot-prefer-ext" type="checkbox" checked class="rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500">
+          <span>Use current Chrome + Extension when active (avoid separate browser)</span>
+        </label>
       </div>
 
       <!-- Direct Apply URL Co-Pilot Bar -->
@@ -414,9 +418,14 @@
       }
     }
 
+    window.__apexExtReady = false;
     window.addEventListener('message', (event) => {
       if (event.source !== window || !event.data) return;
+      if (event.data.type === 'APEX_EXT_READY') {
+        window.__apexExtReady = true;
+      }
       if (event.data.type === 'APEX_EXT_APPLIED_SYNC' && event.data.appliedJobs) {
+        window.__apexExtReady = true;
         const prevCount = Object.keys(appliedUrlsMap).length;
         appliedUrlsMap = { ...appliedUrlsMap, ...event.data.appliedJobs };
         if (Object.keys(appliedUrlsMap).length !== prevCount) {
@@ -864,6 +873,13 @@
 
     async function launchCopilotUrl(url, title = '', company = '', source = 'ATS') {
       if (!url || !url.trim()) { alert('Please enter a valid job URL.'); return; }
+      const preferExt = document.getElementById('copilot-prefer-ext')?.checked;
+      if (preferExt && window.__apexExtReady) {
+        window.postMessage({ type: 'APEX_EXT_OPEN_AND_AUTOFILL', url: url.trim() }, window.location.origin);
+        const pill = document.getElementById('copilot-status-pill');
+        if (pill) pill.innerText = 'Co-Pilot: Opened in Chrome tab + Extension Auto-Fill';
+        return;
+      }
       try {
         const res = await fetch('/api/copilot/apply', {
           method: 'POST',

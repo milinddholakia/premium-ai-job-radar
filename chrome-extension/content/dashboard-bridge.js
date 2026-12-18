@@ -75,7 +75,14 @@
     if (event.data.type === 'APEX_PAGE_MARK_APPLIED') {
       await chrome.runtime.sendMessage({ type: 'MARK_APPLIED', payload: event.data.payload });
     }
+    if (event.data.type === 'APEX_EXT_OPEN_AND_AUTOFILL' && event.data.url) {
+      await chrome.runtime.sendMessage({
+        type: 'OPEN_AND_AUTOFILL_URL',
+        payload: { url: event.data.url }
+      });
+    }
   });
 
+  window.postMessage({ type: 'APEX_EXT_READY' }, window.location.origin);
   syncAppliedToPage(true);
 })();

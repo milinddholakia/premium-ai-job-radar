@@ -74,13 +74,14 @@
     if (parentLabel) parts.push(parentLabel.innerText);
 
     const fieldContainer = el.closest(
-      '.field, .application-question, .ashby-application-form-field-entry, [data-field], [class*="field"], [class*="Question"], tr, .form-group'
+      '.field, .application-question, .ashby-application-form-field-entry, [data-automation-id*="formField"], [data-field], [class*="field"], [class*="Question"], tr, .form-group'
     );
     if (fieldContainer) {
       const lbl = fieldContainer.querySelector('label, legend, [class*="label"]');
       if (lbl) parts.push(lbl.innerText);
     }
 
+    parts.push(el.getAttribute('data-automation-id') || '');
     parts.push(el.getAttribute('aria-label') || '');
     parts.push(el.getAttribute('placeholder') || '');
     parts.push(el.getAttribute('name') || '');
@@ -110,11 +111,11 @@
         : '');
     const full = profile.fullName || `${first} ${last}`.trim();
 
-    if (/first[\s_-]*name|given[\s_-]*name|fname/.test(desc)) return first;
-    if (/last[\s_-]*name|family[\s_-]*name|surname|lname/.test(desc)) return last;
+    if (/first[\s_-]*name|given[\s_-]*name|legalnamesection_firstname|fname/.test(desc)) return first;
+    if (/last[\s_-]*name|family[\s_-]*name|legalnamesection_lastname|surname|lname/.test(desc)) return last;
     if (/full[\s_-]*name|^name$|your name|candidate name|applicant name/.test(desc)) return full;
     if (/e-?mail/.test(desc) || inputType === 'email') return profile.email;
-    if (/phone|mobile|cell|telephone|contact number/.test(desc) || inputType === 'tel') return profile.phone;
+    if (/phone|mobile|cell|telephone|contact number|phone-number/.test(desc) || inputType === 'tel') return profile.phone;
 
     if (/linkedin/.test(desc)) return profile.linkedin;
     if (/github|git hub/.test(desc)) return profile.github;
@@ -124,7 +125,7 @@
 
     if (/current company|current employer|organization|company name/.test(desc)) return profile.currentCompany;
     if (/current title|current role|job title/.test(desc)) return profile.currentTitle;
-    if (/city|location|address|where are you based|reside/.test(desc) && !/relocate/.test(desc)) {
+    if (/addresssection_city|city|location|address|where are you based|reside/.test(desc) && !/relocate/.test(desc)) {
       return profile.location || profile.city;
     }
     if (/country/.test(desc)) return profile.country || 'India';

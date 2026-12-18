@@ -127,6 +127,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return;
       }
 
+      if (message.type === 'OPEN_AND_AUTOFILL_URL') {
+        const targetUrl = message.payload && message.payload.url;
+        if (!targetUrl) {
+          sendResponse({ ok: false, error: 'Missing URL' });
+          return;
+        }
+        const tab = await chrome.tabs.create({ url: targetUrl, active: true });
+        if (tab && tab.id) {
+          const { pendingAutofillTabs = {} } = await chrome.storage.session.get('pendingAutofillTabs');
+          pendingAutofillTabs[String(tab.id)] = Date.now();
+          await chrome.storage.session.set({ pendingAutofillTabs });
+        }
+        sendResponse({ ok: true, tabId: tab?.id });
+        return;
+      }
+
       if (message.type === 'TRIGGER_AUTOFILL_ACTIVE_TAB') {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         if (!tab || !tab.id) {
@@ -154,4 +170,23 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
   })();
   return true;
+});
+
+// Auto-fill tabs opened via dashboard's "Open & Auto-Fill in Chrome" action
+chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
+  if (changeInfo.status !== 'complete') return;
+  try {
+    const { pendingAutofillTabs = {} } = await chrome.storage.session.get('pendingAutofillTabs');
+    const key = String(tabId);
+    if (!pendingAutofillTabs[key]) return;
+    delete pendingAutofillTabs[key];
+    await chrome.storage.session.set({ pendingAutofillTabs });
+    try {
+      await chrome.tabs.sendMessage(tabId, { type: 'RUN_AUTOFILL' });
+    } catch {
+      // Tab may still be hydrating React SPA; content script widget stays ready
+    }
+  } catch (err) {
+    console.warn('onUpdated autofill skipped:', err.message);
+  }
 });

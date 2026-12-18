@@ -132,6 +132,8 @@ GREENHOUSE_COMPANIES: dict[str, str] = {
     "Deliveroo": "deliveroo",
     # Fintech & Product (India + Global)
     "Stripe": "stripe",
+    "Clear Street": "clearstreet",
+    "Adyen": "adyen",
     "Coinbase": "coinbase",
     "Groww": "groww",
     "Wise": "wise",
@@ -142,6 +144,11 @@ GREENHOUSE_COMPANIES: dict[str, str] = {
     "Block": "block",
     "Chime": "chime",
     "Lyft": "lyft",
+    # Pharma / HealthTech / BioAI
+    "Flatiron Health": "flatironhealth",
+    "Natera": "natera",
+    "Oscar Health": "oscar",
+    "Komodo Health": "komodohealth",
 }
 
 # ---------------------------------------------------------------------------
@@ -178,6 +185,13 @@ ASHBY_COMPANIES: dict[str, str] = {
     "Webflow": "webflow",
     "Snowflake": "snowflake",
     "Supabase": "supabase",
+    # Fintech & Pharma/HealthTech
+    "Plaid": "plaid",
+    "Commure": "commure",
+    "Abridge": "abridge",
+    "insitro": "insitro",
+    "Benchling": "benchling",
+    "Headway": "headway",
 }
 
 # ---------------------------------------------------------------------------
@@ -187,22 +201,33 @@ LEVER_COMPANIES: dict[str, str] = {
     "CRED": "cred",
     "Paytm": "paytm",
     "Meesho": "meesho",
+    "Zeta": "zeta",
     "Palantir": "palantir",
     "Zoox": "zoox",
 }
 
 # ---------------------------------------------------------------------------
 # Workday tenant boards (public CXS API: <tenant>.<wd>.myworkdayjobs.com)
+# Interleaved across wd1/wd3/wd5/wd12 clusters to minimize rate limits
 # ---------------------------------------------------------------------------
 WORKDAY_COMPANIES: dict[str, tuple[str, str, str]] = {
+    # Fintech / Banks / Payments
     "Visa": ("visa", "wd5", "Visa"),
-    "NVIDIA": ("nvidia", "wd5", "NVIDIAExternalCareerSite"),
+    "Mastercard": ("mastercard", "wd1", "CorporateCareers"),
+    "AstraZeneca": ("astrazeneca", "wd3", "Careers"),
     "Salesforce": ("salesforce", "wd12", "External_Career_Site"),
+    "NVIDIA": ("nvidia", "wd5", "NVIDIAExternalCareerSite"),
+    "PayPal": ("paypal", "wd1", "jobs"),
+    "Novartis": ("novartis", "wd3", "Novartis_Careers"),
+    "Capital One": ("capitalone", "wd12", "Capital_One"),
     "Adobe": ("adobe", "wd5", "external_experienced"),
+    "BlackRock": ("blackrock", "wd1", "BlackRock_Professional"),
+    "Roche": ("roche", "wd3", "roche-ext"),
+    "Target": ("target", "wd5", "targetcareers"),
+    "Pfizer": ("pfizer", "wd1", "PfizerCareers"),
+    "Sanofi": ("sanofi", "wd3", "SanofiCareers"),
     "Cisco": ("cisco", "wd5", "Cisco_Careers"),
     "Workday": ("workday", "wd5", "Workday"),
-    "Target": ("target", "wd5", "targetcareers"),
-    "Capital One": ("capitalone", "wd12", "Capital_One"),
 }
 
 
@@ -283,43 +308,53 @@ _HEADERS = {
 }
 
 
-def http_get(url: str, timeout: int = 8) -> Optional[Union[dict, list, str]]:
-    """GET request returning parsed JSON (dict/list) or raw text."""
-    try:
-        req = urllib.request.Request(url, headers=_HEADERS)
-        with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            try:
+def http_get(url: str, timeout: int = 8, retries: int = 2) -> Optional[Union[dict, list, str]]:
+    """GET request returning parsed JSON (dict/list) or raw text, with 429 backoff."""
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=_HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+                try:
+                    return json.loads(raw)
+                except json.JSONDecodeError:
+                    return raw
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < retries:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            logging.warning("HTTP %s for %s", e.code, url)
+            return None
+        except Exception as e:
+            logging.warning("Request failed for %s: %s", url, e)
+            return None
+    return None
+
+
+def http_post(url: str, payload: dict, timeout: int = 10, retries: int = 2) -> Optional[dict]:
+    """POST JSON request returning parsed JSON dict, with 429 backoff."""
+    for attempt in range(retries + 1):
+        try:
+            headers = {**_HEADERS, "Content-Type": "application/json", "Accept": "application/json"}
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
                 return json.loads(raw)
-            except json.JSONDecodeError:
-                return raw
-    except urllib.error.HTTPError as e:
-        logging.warning("HTTP %s for %s", e.code, url)
-        return None
-    except Exception as e:
-        logging.warning("Request failed for %s: %s", url, e)
-        return None
-
-
-def http_post(url: str, payload: dict, timeout: int = 10) -> Optional[dict]:
-    """POST JSON request returning parsed JSON dict."""
-    try:
-        headers = {**_HEADERS, "Content-Type": "application/json", "Accept": "application/json"}
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            return json.loads(raw)
-    except urllib.error.HTTPError as e:
-        logging.warning("HTTP %s POST %s", e.code, url)
-        return None
-    except Exception as e:
-        logging.warning("POST failed for %s: %s", url, e)
-        return None
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < retries:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            logging.warning("HTTP %s POST %s", e.code, url)
+            return None
+        except Exception as e:
+            logging.warning("POST failed for %s: %s", url, e)
+            return None
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -732,6 +767,65 @@ def search_workday(
 
 
 # ---------------------------------------------------------------------------
+# Source: Kaiser Permanente (Talent Brew public search JSON endpoint)
+# ---------------------------------------------------------------------------
+
+def search_kaiser_permanente(
+    keywords: str = "AI",
+    respect_location: bool = True,
+    apply_quality_gate: bool = True,
+) -> list[JobListing]:
+    """Fetch AI/GenAI/Data roles from Kaiser Permanente Careers."""
+    q = urllib.parse.quote_plus(keywords)
+    url = (
+        f"https://www.kaiserpermanentejobs.org/search-jobs/results?"
+        f"ActiveFacetID=0&CurrentPage=1&RecordsPerPage=25&Distance=50&RadiusUnitType=0"
+        f"&Keywords={q}&SearchResultsModuleName=Search+Results"
+        f"&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0"
+        f"&SearchType=5&OrganizationIds=641&ResultsType=0"
+    )
+    logging.info("  Kaiser     Kaiser Permanente  (keywords=%s)", keywords)
+    try:
+        req = urllib.request.Request(url, headers={**_HEADERS, "X-Requested-With": "XMLHttpRequest"})
+        with urllib.request.urlopen(req, timeout=10, context=_SSL_CTX) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except Exception as exc:
+        logging.warning("Kaiser Permanente request failed: %s", exc)
+        return []
+
+    html = data.get("results", "") if isinstance(data, dict) else ""
+    cards = re.findall(
+        r'<a[^>]*href="(/job/[^"]+)"[^>]*>\s*<h2>(.*?)</h2>\s*(?:<span[^>]*class="job-location"[^>]*>(.*?)</span>)?',
+        html,
+        re.DOTALL | re.I,
+    )
+    results: list[JobListing] = []
+    for path, raw_title, raw_loc in cards:
+        title = _html_to_text(raw_title).replace("&amp;", "&")
+        loc = _html_to_text(raw_loc or "").replace("&amp;", "&") or "Remote / US"
+        if apply_quality_gate and not is_relevant_title(title):
+            continue
+        if apply_quality_gate and not is_experience_aligned(title, ""):
+            continue
+        if respect_location and not is_target_location(loc):
+            continue
+
+        listing = JobListing(
+            title=title,
+            company="Kaiser Permanente",
+            location=loc,
+            apply_link=f"https://www.kaiserpermanentejobs.org{path}",
+            compensation="Not disclosed",
+            source="Career Portal",
+            posted_date="",
+            description_snippet="",
+        )
+        if not apply_quality_gate or listing.quality_score() >= 5 or re.search(r"\bai\b", title, re.I):
+            results.append(listing)
+    return results
+
+
+# ---------------------------------------------------------------------------
 # Source: LinkedIn (public guest API – optional, off by default)
 # ---------------------------------------------------------------------------
 
@@ -965,9 +1059,18 @@ def main():
             all_jobs.extend(found)
             if found:
                 logging.info("    → %d jobs from %s", len(found), name)
-            time.sleep(0.3)
+            time.sleep(0.8)
         except Exception as exc:
             logging.error("    ✗ %s: %s", name, exc)
+
+    # ---- Dedicated Pharma / Healthcare Portals ----
+    try:
+        found = search_kaiser_permanente("AI", respect_location=True)
+        all_jobs.extend(found)
+        if found:
+            logging.info("    → %d jobs from Kaiser Permanente", len(found))
+    except Exception as exc:
+        logging.error("    ✗ Kaiser Permanente: %s", exc)
 
     # ---- LinkedIn (opt-in via --include-linkedin to avoid LinkedIn redirects) ----
     if "--include-linkedin" in sys.argv:
