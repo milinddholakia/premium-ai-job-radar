@@ -25,8 +25,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const resp = await chrome.runtime.sendMessage({ type: 'TRIGGER_AUTOFILL_ACTIVE_TAB' });
       if (resp && resp.ok) {
-        statusMsgEl.textContent = `Filled ${resp.filledCount || 0} field(s)${resp.resumeAttached ? ' + Resume PDF' : ''}.`;
-        statusMsgEl.className = 'status ok';
+        if (resp.emptyProfile) {
+          statusMsgEl.textContent = 'Profile is empty! Click "Configure Profile" below first.';
+          statusMsgEl.className = 'status err';
+        } else if ((resp.filledCount || 0) === 0 && !resp.resumeAttached) {
+          statusMsgEl.textContent = 'No empty form fields detected on this page yet (navigate to the Apply form).';
+          statusMsgEl.className = 'status';
+        } else {
+          statusMsgEl.textContent = `Filled ${resp.filledCount || 0} field(s)${resp.resumeAttached ? ' + Resume PDF' : ''}.`;
+          statusMsgEl.className = 'status ok';
+        }
       } else {
         statusMsgEl.textContent = resp?.error || 'Could not fill fields on this domain.';
         statusMsgEl.className = 'status err';

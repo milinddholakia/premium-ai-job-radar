@@ -196,6 +196,13 @@
     }
 
     const { profile, resumeFile } = resp;
+    const hasProfileData = Boolean(
+      profile.email || profile.firstName || profile.lastName || profile.fullName || (resumeFile && resumeFile.dataUrl)
+    );
+    if (!hasProfileData) {
+      return { ok: true, filledCount: 0, resumeAttached: false, emptyProfile: true };
+    }
+
     const fields = Array.from(document.querySelectorAll('input, textarea, select'));
     const filledElements = [];
     let resumeAttached = false;
@@ -407,11 +414,16 @@
           const host = document.getElementById('apex-genai-copilot-host');
           const statusEl = host && host.shadowRoot && host.shadowRoot.getElementById('apex-status');
           if (statusEl) {
-            statusEl.textContent =
-              result.filledCount > 0 || result.resumeAttached
-                ? `Filled ${result.filledCount} field(s)${result.resumeAttached ? ' + Resume PDF' : ''}`
-                : 'No empty matching fields found (set Profile first)';
-            statusEl.className = result.filledCount > 0 || result.resumeAttached ? 'status ok' : 'status';
+            if (result.emptyProfile) {
+              statusEl.textContent = 'Profile is empty — click "Profile" to save your details & resume!';
+              statusEl.className = 'status';
+            } else {
+              statusEl.textContent =
+                result.filledCount > 0 || result.resumeAttached
+                  ? `Filled ${result.filledCount} field(s)${result.resumeAttached ? ' + Resume PDF' : ''}`
+                  : 'No empty matching fields found on this step';
+              statusEl.className = result.filledCount > 0 || result.resumeAttached ? 'status ok' : 'status';
+            }
           }
         }
         sendResponse(result);
@@ -421,10 +433,15 @@
   });
 
   if (IS_TOP) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', injectCopilotWidget);
-    } else {
+    const bootWidget = () => {
       injectCopilotWidget();
+      // Retry shortly for React/SPA career sites (Workday, Ashby, Greenhouse)
+      setTimeout(injectCopilotWidget, 1500);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootWidget);
+    } else {
+      bootWidget();
     }
   }
 })();

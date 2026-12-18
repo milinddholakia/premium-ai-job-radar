@@ -153,11 +153,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           const resp = await chrome.tabs.sendMessage(tab.id, { type: 'RUN_AUTOFILL' });
           sendResponse(resp || { ok: true });
         } catch {
-          // Content script wasn't auto-injected (e.g., user navigated to an unlisted custom career domain)
+          // Content script wasn't auto-injected (e.g., custom company domain or page opened before reload)
           await chrome.scripting.executeScript({
             target: { tabId: tab.id, allFrames: true },
             files: ['content/autofill.js']
           });
+          await new Promise((r) => setTimeout(r, 150));
           const resp = await chrome.tabs.sendMessage(tab.id, { type: 'RUN_AUTOFILL' });
           sendResponse(resp || { ok: true });
         }
@@ -184,7 +185,17 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
     try {
       await chrome.tabs.sendMessage(tabId, { type: 'RUN_AUTOFILL' });
     } catch {
-      // Tab may still be hydrating React SPA; content script widget stays ready
+      // Inject programmatically if domain wasn't statically matched, then retry after React hydration
+      try {
+        await chrome.scripting.executeScript({
+          target: { tabId, allFrames: true },
+          files: ['content/autofill.js']
+        });
+        await new Promise((r) => setTimeout(r, 1200));
+        await chrome.tabs.sendMessage(tabId, { type: 'RUN_AUTOFILL' });
+      } catch (e) {
+        console.warn('Auto-fill injection skipped:', e.message);
+      }
     }
   } catch (err) {
     console.warn('onUpdated autofill skipped:', err.message);

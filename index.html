@@ -873,18 +873,34 @@
 
     async function launchCopilotUrl(url, title = '', company = '', source = 'ATS') {
       if (!url || !url.trim()) { alert('Please enter a valid job URL.'); return; }
+      const targetUrl = url.trim();
       const preferExt = document.getElementById('copilot-prefer-ext')?.checked;
-      if (preferExt && window.__apexExtReady) {
-        window.postMessage({ type: 'APEX_EXT_OPEN_AND_AUTOFILL', url: url.trim() }, window.location.origin);
+      const extReady = window.__apexExtReady || document.documentElement.dataset.apexExtReady === 'true';
+
+      if (preferExt && extReady) {
         const pill = document.getElementById('copilot-status-pill');
-        if (pill) pill.innerText = 'Co-Pilot: Opened in Chrome tab + Extension Auto-Fill';
-        return;
+        let acked = false;
+        const onAck = (event) => {
+          if (event.source === window && event.data && event.data.type === 'APEX_EXT_OPEN_ACK' && event.data.ok) {
+            acked = true;
+            window.removeEventListener('message', onAck);
+            if (pill) pill.innerText = 'Co-Pilot: Opened in Chrome tab + Extension Auto-Fill';
+          }
+        };
+        window.addEventListener('message', onAck);
+        window.postMessage({ type: 'APEX_EXT_OPEN_AND_AUTOFILL', url: targetUrl }, window.location.origin);
+
+        // If extension was updated on disk without reloading in chrome://extensions, fall back to Playwright after 500ms
+        await new Promise((r) => setTimeout(r, 500));
+        window.removeEventListener('message', onAck);
+        if (acked) return;
+        if (pill) pill.innerText = 'Co-Pilot: Reload extension in chrome://extensions — launching Playwright fallback...';
       }
       try {
         const res = await fetch('/api/copilot/apply', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: url.trim(), title, company, source })
+          body: JSON.stringify({ url: targetUrl, title, company, source })
         });
         const data = await res.json();
         if (!data.ok) {
@@ -893,7 +909,8 @@
         }
         pollCopilotStatus();
       } catch {
-        alert('Playwright Co-Pilot runs via the local server (http://localhost:5050). On GitHub Pages, click Apply Direct and use the Chrome Auto-Fill Extension!');
+        // Static GitHub Pages fallback when local app.py isn't running
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
       }
     }
 
