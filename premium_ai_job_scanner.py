@@ -104,11 +104,14 @@ GREENHOUSE_COMPANIES: dict[str, str] = {
     "Scale AI": "scaleai",
     "Glean": "gleanwork",
     "Snorkel AI": "snorkelai",
+    "Stability AI": "stabilityai",
+    "AssemblyAI": "assemblyai",
+    "Descript": "descript",
     "MongoDB": "mongodb",
     "Elastic": "elastic",
     "Datadog": "datadog",
     "Observe.AI": "observeai",
-    # Cloud / Infra / SaaS
+    # Cloud / Infra / SaaS / Consumer Tech
     "Cloudflare": "cloudflare",
     "Vercel": "vercel",
     "Figma": "figma",
@@ -116,6 +119,11 @@ GREENHOUSE_COMPANIES: dict[str, str] = {
     "Airtable": "airtable",
     "Intercom": "intercom",
     "Dropbox": "dropbox",
+    "Asana": "asana",
+    "Reddit": "reddit",
+    "Pinterest": "pinterest",
+    "Discord": "discord",
+    "Duolingo": "duolingo",
     "Druva": "druva",
     "Zenoti": "zenoti",
     "Zscaler": "zscaler",
@@ -151,6 +159,9 @@ ASHBY_COMPANIES: dict[str, str] = {
     "Harvey": "harvey",
     "Cognition": "cognition",
     "Baseten": "baseten",
+    "Anyscale": "anyscale",
+    "Fireworks AI": "fireworks",
+    "Deepgram": "deepgram",
     "Modal": "modal",
     "Pinecone": "pinecone",
     "Weaviate": "weaviate",
@@ -158,9 +169,13 @@ ASHBY_COMPANIES: dict[str, str] = {
     "Vapi": "vapi",
     "LiveKit": "livekit",
     "Composio": "composio",
+    "Temporal": "temporal",
     "Replit": "replit",
     "Linear": "linear",
     "Notion": "notion",
+    "Miro": "miro",
+    "ClickUp": "clickup",
+    "Webflow": "webflow",
     "Snowflake": "snowflake",
     "Supabase": "supabase",
 }
@@ -174,6 +189,20 @@ LEVER_COMPANIES: dict[str, str] = {
     "Meesho": "meesho",
     "Palantir": "palantir",
     "Zoox": "zoox",
+}
+
+# ---------------------------------------------------------------------------
+# Workday tenant boards (public CXS API: <tenant>.<wd>.myworkdayjobs.com)
+# ---------------------------------------------------------------------------
+WORKDAY_COMPANIES: dict[str, tuple[str, str, str]] = {
+    "Visa": ("visa", "wd5", "Visa"),
+    "NVIDIA": ("nvidia", "wd5", "NVIDIAExternalCareerSite"),
+    "Salesforce": ("salesforce", "wd12", "External_Career_Site"),
+    "Adobe": ("adobe", "wd5", "external_experienced"),
+    "Cisco": ("cisco", "wd5", "Cisco_Careers"),
+    "Workday": ("workday", "wd5", "Workday"),
+    "Target": ("target", "wd5", "targetcareers"),
+    "Capital One": ("capitalone", "wd12", "Capital_One"),
 }
 
 
@@ -272,6 +301,27 @@ def http_get(url: str, timeout: int = 8) -> Optional[Union[dict, list, str]]:
         return None
 
 
+def http_post(url: str, payload: dict, timeout: int = 10) -> Optional[dict]:
+    """POST JSON request returning parsed JSON dict."""
+    try:
+        headers = {**_HEADERS, "Content-Type": "application/json", "Accept": "application/json"}
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            return json.loads(raw)
+    except urllib.error.HTTPError as e:
+        logging.warning("HTTP %s POST %s", e.code, url)
+        return None
+    except Exception as e:
+        logging.warning("POST failed for %s: %s", url, e)
+        return None
+
+
 # ---------------------------------------------------------------------------
 # Validation helpers
 # ---------------------------------------------------------------------------
@@ -366,6 +416,12 @@ def is_experience_aligned(title: str, text: str = "") -> bool:
                 return False
         except ValueError:
             pass
+
+    # 3b. Junior ranges with months (e.g. "06 months - 24 months", "6 months - 2 yrs")
+    if re.search(r'\b0?\d+\s*months?\s*(?:-|–|\sto\s)\s*(?:1\d|24)\s*months?\b', full_text, re.I):
+        return False
+    if re.search(r'\b0?\d+\s*months?\s*(?:-|–|\sto\s)\s*[1-4]\s*(?:years?|yrs?|yoe)\b', full_text, re.I):
+        return False
 
     # 4. Phrases like "at least 10 years", "minimum 10 years", "10 or more years"
     if re.search(r'\b(?:at\s*least|minimum|req(?:uire)?d?|more\s*than)\s*(?:of\s*)?(?:1[0-9]|20)\s*(?:years?|yrs?|yoe)\b', full_text, re.I):
@@ -569,6 +625,104 @@ def search_ashby(display_name: str, board_slug: str) -> list[JobListing]:
             compensation=comp,
             source="Ashby",
             posted_date=published,
+            description_snippet=desc[:200],
+        )
+        if listing.quality_score() >= 5:
+            results.append(listing)
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Source: Workday (public CXS API: <tenant>.<wd>.myworkdayjobs.com)
+# ---------------------------------------------------------------------------
+
+def search_workday(
+    display_name: str,
+    tenant: str,
+    wd_cluster: str,
+    site: str,
+    applied_facets: Optional[dict] = None,
+    search_queries: Optional[list[str]] = None,
+) -> list[JobListing]:
+    """Query Workday CXS jobs endpoint and enrich matching AI/GenAI/Data hits."""
+    base = f"https://{tenant}.{wd_cluster}.myworkdayjobs.com"
+    api_url = f"{base}/wday/cxs/{tenant}/{site}/jobs"
+    logging.info("  Workday    %-18s (%s.%s/%s)", display_name, tenant, wd_cluster, site)
+
+    queries = search_queries or ["GenAI India", "AI India"]
+    seen_paths: set[str] = set()
+    candidates: list[dict] = []
+
+    for q in queries:
+        payload = {
+            "appliedFacets": applied_facets or {},
+            "limit": 20,
+            "offset": 0,
+            "searchText": q,
+        }
+        data = http_post(api_url, payload)
+        if not data or not isinstance(data, dict):
+            time.sleep(1.5)
+            continue
+        for posting in data.get("jobPostings", []):
+            ext_path = posting.get("externalPath", "")
+            if ext_path and ext_path not in seen_paths:
+                seen_paths.add(ext_path)
+                candidates.append(posting)
+        time.sleep(0.8)
+
+    results: list[JobListing] = []
+    for posting in candidates:
+        title = posting.get("title", "")
+        if not is_relevant_title(title):
+            continue
+        if not is_experience_aligned(title, ""):
+            continue
+
+        ext_path = posting.get("externalPath", "")
+        loc_preview = posting.get("locationsText", "")
+        is_multi_loc = bool(loc_preview and re.search(r'\d+\s+locations?', loc_preview, re.I))
+        if loc_preview and not is_multi_loc:
+            if not is_target_location(loc_preview):
+                continue
+
+        full_loc = loc_preview
+        desc = ""
+        apply_url = f"{base}/{site}{ext_path}"
+        posted = posting.get("postedOn", "")
+
+        # Fetch detail only when location is ambiguous or within polite cap
+        if is_multi_loc or len(results) < 5:
+            time.sleep(0.75)
+            detail_url = f"{base}/wday/cxs/{tenant}/{site}{ext_path}"
+            detail = http_get(detail_url, timeout=8)
+            info = detail.get("jobPostingInfo", {}) if isinstance(detail, dict) else {}
+            if info:
+                loc_parts = [info.get("location") or loc_preview]
+                for extra in (info.get("additionalLocations") or []):
+                    if extra:
+                        loc_parts.append(extra)
+                full_loc = ", ".join(dict.fromkeys(p for p in loc_parts if p))
+                desc = _html_to_text(info.get("jobDescription") or "")
+                apply_url = info.get("externalUrl") or apply_url
+                posted = (info.get("startDate") or "")[:10]
+
+        if not is_target_location(full_loc):
+            continue
+        if desc and not is_experience_aligned(title, desc):
+            continue
+
+        comp = extract_compensation(desc)
+
+        listing = JobListing(
+            title=title,
+            company=display_name,
+            location=full_loc,
+            apply_link=apply_url,
+            compensation=comp,
+            source="Workday",
+            posted_date=posted,
             description_snippet=desc[:200],
         )
         if listing.quality_score() >= 5:
@@ -796,6 +950,18 @@ def main():
     for name, slug in LEVER_COMPANIES.items():
         try:
             found = search_lever(name, slug)
+            all_jobs.extend(found)
+            if found:
+                logging.info("    → %d jobs from %s", len(found), name)
+            time.sleep(0.3)
+        except Exception as exc:
+            logging.error("    ✗ %s: %s", name, exc)
+
+    # ---- Workday ----
+    logging.info("--- Workday ATS (%d companies) ---", len(WORKDAY_COMPANIES))
+    for name, (tenant, wd_cluster, site) in WORKDAY_COMPANIES.items():
+        try:
+            found = search_workday(name, tenant, wd_cluster, site)
             all_jobs.extend(found)
             if found:
                 logging.info("    → %d jobs from %s", len(found), name)

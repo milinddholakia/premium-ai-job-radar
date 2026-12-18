@@ -93,6 +93,14 @@
           <span id="scan-btn-text">Refresh Radar</span>
         </button>
 
+        <!-- Co-Pilot Profile Button -->
+        <button onclick="toggleProfileModal()" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 transition-colors" title="Configure Playwright Co-Pilot Profile & Resume PDF">
+          <svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+          <span class="hidden sm:inline">Co-Pilot Profile</span>
+        </button>
+
         <!-- Auto-Fill Extension Button -->
         <button onclick="toggleExtModal()" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition-colors" title="One-click ATS Auto-Fill Chrome Extension">
           <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -236,8 +244,47 @@
         <button onclick="setSourceFilter('Greenhouse')" data-src="Greenhouse" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Greenhouse</button>
         <button onclick="setSourceFilter('Ashby')" data-src="Ashby" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Ashby</button>
         <button onclick="setSourceFilter('Lever')" data-src="Lever" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Lever</button>
+        <button onclick="setSourceFilter('Workday')" data-src="Workday" class="src-pill text-xs px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-medium transition-colors">Workday</button>
       </div>
     </div>
+
+    <!-- COMPANY CAREER FINDER & PLAYWRIGHT CO-PILOT PANEL -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4 border border-indigo-500/20">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span>🔍 Company Career Finder &amp; Playwright Co-Pilot</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Local Server</span>
+          </h2>
+          <p class="text-xs text-slate-400">Search any company (e.g. Visa, NVIDIA, Razorpay) or paste a Workday/ATS URL to discover roles, filter them, and auto-fill with Playwright.</p>
+        </div>
+        <span id="copilot-status-pill" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">Co-Pilot: Ready</span>
+      </div>
+
+      <!-- Company Search Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+        <input id="finder-query" type="text" placeholder="Company name or Careers/Workday URL (e.g. Visa, NVIDIA, or https://visa.wd5.myworkdayjobs.com/...)" class="md:col-span-5 px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+        <input id="finder-keywords" type="text" placeholder="Keywords (e.g. GenAI, AI, Data)" class="md:col-span-3 px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+        <input id="finder-location" type="text" placeholder="Location (e.g. Bengaluru, India)" class="md:col-span-2 px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+        <button id="btn-find-company" onclick="runCompanyFinder()" class="md:col-span-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all">Find &amp; Filter</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="finder-yoe-toggle" type="checkbox" checked class="rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-indigo-500">
+          <span>Enforce 7–9 YOE filter (exclude junior 0–4 YOE &amp; 10+ YOE)</span>
+        </label>
+      </div>
+
+      <!-- Direct Apply URL Co-Pilot Bar -->
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-slate-800/80">
+        <input id="copilot-direct-url" type="url" placeholder="Paste ANY direct job application URL to launch Playwright &amp; pre-fill your details..." class="flex-1 px-3.5 py-2.5 bg-slate-900/90 border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+        <button onclick="launchCopilotUrl(document.getElementById('copilot-direct-url').value)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition-all whitespace-nowrap">🤖 Auto-Fill with Playwright</button>
+      </div>
+
+      <!-- Company Finder Results -->
+      <div id="finder-results" class="hidden space-y-2.5 pt-2 border-t border-slate-800/80"></div>
+    </section>
 
     <!-- JOB CARDS CONTAINER -->
     <div class="space-y-3" id="jobs-container">
@@ -252,6 +299,52 @@
     </div>
 
   </main>
+
+  <!-- PLAYWRIGHT CO-PILOT PROFILE MODAL -->
+  <div id="modal-profile" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="glass-card bg-slate-900 border border-slate-700 w-full max-w-2xl max-h-[88vh] rounded-2xl flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-white text-sm sm:text-base">Playwright Co-Pilot Profile &amp; Resume PDF</h3>
+        <button onclick="toggleProfileModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="copilot-profile-form" onsubmit="saveCopilotProfile(event)" class="p-5 overflow-y-auto space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="cp-first_name" placeholder="First Name" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-last_name" placeholder="Last Name" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-email" type="email" placeholder="Email" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-phone" placeholder="Phone (+91 ...)" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-location" placeholder="Location (e.g. Bengaluru, India)" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-linkedin" placeholder="LinkedIn URL" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-github" placeholder="GitHub URL" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-current_company" placeholder="Current Company" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-years_experience" placeholder="Years of Experience (7)" value="7" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-expected_ctc" placeholder="Expected CTC (50 LPA+)" value="50 LPA+" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <input id="cp-notice_period" placeholder="Notice Period (30 days)" value="30 days" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+          <select id="cp-require_sponsorship" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100">
+            <option value="No">Visa Sponsorship Required: No</option>
+            <option value="Yes">Visa Sponsorship Required: Yes</option>
+          </select>
+        </div>
+        <textarea id="cp-pitch" rows="2" placeholder="Summary / Cover note for open text boxes" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-slate-100"></textarea>
+        <div class="p-3 rounded-xl bg-slate-950 border border-dashed border-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-semibold text-slate-200">Resume PDF</div>
+            <div id="cp-resume-status" class="text-[11px] text-slate-400">No resume uploaded yet</div>
+          </div>
+          <input id="cp-resume-file" type="file" accept=".pdf,.doc,.docx" class="text-slate-300">
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <span id="cp-save-msg" class="text-emerald-400 font-semibold"></span>
+          <div class="flex gap-2">
+            <button type="button" onclick="toggleProfileModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg">Close</button>
+            <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg">Save Profile</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- CHROME AUTO-FILL EXTENSION MODAL -->
   <div id="modal-extension" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6">
@@ -529,7 +622,7 @@
         // Source filter
         if (activeSrcFilter !== 'all') {
           if (activeSrcFilter === 'direct_ats') {
-            if (job.source !== 'Greenhouse' && job.source !== 'Lever' && job.source !== 'Ashby') return false;
+            if (job.source !== 'Greenhouse' && job.source !== 'Lever' && job.source !== 'Ashby' && job.source !== 'Workday') return false;
           } else {
             if (job.source !== activeSrcFilter) return false;
           }
@@ -556,12 +649,13 @@
         const hasComp = job.compensation && job.compensation !== 'Not disclosed';
         const isArchitect = /architect/i.test(job.title);
         const isStaff = /staff|principal|lead/i.test(job.title);
-        const isDirect = job.source === 'Greenhouse' || job.source === 'Lever' || job.source === 'Ashby';
+        const isDirect = job.source === 'Greenhouse' || job.source === 'Lever' || job.source === 'Ashby' || job.source === 'Workday';
 
         let srcBadge = 'bg-slate-800 text-slate-300 border-slate-700';
         if (job.source === 'Greenhouse') srcBadge = 'bg-emerald-950/60 text-emerald-300 border-emerald-600/50';
         else if (job.source === 'Ashby') srcBadge = 'bg-violet-950/60 text-violet-300 border-violet-600/50';
         else if (job.source === 'Lever') srcBadge = 'bg-cyan-950/60 text-cyan-300 border-cyan-600/50';
+        else if (job.source === 'Workday') srcBadge = 'bg-amber-950/60 text-amber-300 border-amber-600/50';
         else if (job.source === 'LinkedIn') srcBadge = 'bg-blue-950/60 text-blue-300 border-blue-600/50';
 
         return `
@@ -604,6 +698,11 @@
               <!-- Bookmark -->
               <button onclick="toggleSaveJob(${job.id}, event)" title="${isSaved ? 'Remove from saved' : 'Save job'}" class="p-2.5 rounded-xl border ${isSaved ? 'bg-amber-500/20 border-amber-500/40 text-amber-400' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'} transition-colors">
                 <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+              </button>
+
+              <!-- Playwright Pre-Fill -->
+              <button onclick="launchCopilotJobId(${job.id})" title="Auto-Fill with Playwright Co-Pilot (Local Dashboard)" class="px-3 py-2.5 rounded-xl border bg-emerald-950/40 hover:bg-emerald-900/50 border-emerald-600/40 text-emerald-300 text-xs font-semibold transition-all whitespace-nowrap">
+                🤖 Pre-Fill
               </button>
 
               <!-- Apply -->
@@ -682,6 +781,199 @@
 
     function toggleExtModal() {
       document.getElementById('modal-extension').classList.toggle('hidden');
+    }
+
+    let lastFinderJobs = [];
+
+    async function runCompanyFinder() {
+      const query = document.getElementById('finder-query').value.trim();
+      if (!query) { alert('Enter a company name or Careers/Workday URL first.'); return; }
+      const keywords = document.getElementById('finder-keywords').value.trim();
+      const location = document.getElementById('finder-location').value.trim();
+      const respect_yoe = document.getElementById('finder-yoe-toggle').checked;
+
+      const btn = document.getElementById('btn-find-company');
+      const box = document.getElementById('finder-results');
+      btn.disabled = true;
+      btn.innerText = 'Searching...';
+      box.classList.remove('hidden');
+      box.innerHTML = '<div class="text-xs text-slate-400 py-3">Resolving company careers board &amp; filtering roles...</div>';
+
+      try {
+        const res = await fetch('/api/find-company', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, keywords, location, respect_yoe })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        lastFinderJobs = data.jobs || [];
+
+        const batchBtn = lastFinderJobs.length > 0
+          ? `<button onclick="launchCopilotBatch()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">🚀 Pre-Fill All ${lastFinderJobs.length} in Playwright</button>`
+          : '';
+
+        const header = `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-700/80 rounded-xl p-3">
+            <div class="space-y-0.5">
+              <div class="text-xs font-bold text-white">${escapeHtml(data.company || query)} <span class="text-[11px] font-normal text-indigo-300">(${escapeHtml(data.ats_type || 'ATS')})</span></div>
+              <div class="text-[11px] text-slate-400">
+                Careers Page: <a href="${escapeHtml(data.careers_url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline break-all">${escapeHtml(data.careers_url)}</a>
+                · ${data.filtered_count || 0} matching of ${data.total_on_board || 0} total
+              </div>
+              ${data.note ? `<div class="text-[11px] text-amber-300 mt-1">${escapeHtml(data.note)}</div>` : ''}
+            </div>
+            ${batchBtn}
+          </div>
+        `;
+
+        const cards = lastFinderJobs.slice(0, 40).map((j, idx) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-950/60 border border-slate-800 rounded-xl p-3">
+            <div class="space-y-0.5">
+              <div class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(j.title)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(j.location)} · ${escapeHtml(j.compensation)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="launchCopilotFinderIdx(${idx})" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30">🤖 Pre-Fill</button>
+              <a href="${escapeHtml(j.apply_link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Open ↗</a>
+            </div>
+          </div>
+        `).join('');
+
+        box.innerHTML = header + (cards || '<div class="text-xs text-slate-500 py-2">No roles matched those filters. Try unchecking 7–9 YOE or broadening keywords.</div>');
+      } catch (err) {
+        box.innerHTML = `<div class="text-xs text-amber-300 py-2">Company Finder API requires the local dashboard (<code>http://localhost:5050</code>). On GitHub Pages, use the direct feed filters below + Chrome Auto-Fill Extension.</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Find & Filter';
+      }
+    }
+
+    function launchCopilotJobId(id) {
+      const job = allJobs.find(j => j.id === id);
+      if (job) launchCopilotUrl(job.apply_link, job.title, job.company, job.source);
+    }
+
+    function launchCopilotFinderIdx(idx) {
+      const job = lastFinderJobs[idx];
+      if (job) launchCopilotUrl(job.apply_link, job.title, job.company, job.source);
+    }
+
+    async function launchCopilotUrl(url, title = '', company = '', source = 'ATS') {
+      if (!url || !url.trim()) { alert('Please enter a valid job URL.'); return; }
+      try {
+        const res = await fetch('/api/copilot/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: url.trim(), title, company, source })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          alert(data.error || 'Could not launch Playwright Co-Pilot.');
+          return;
+        }
+        pollCopilotStatus();
+      } catch {
+        alert('Playwright Co-Pilot runs via the local server (http://localhost:5050). On GitHub Pages, click Apply Direct and use the Chrome Auto-Fill Extension!');
+      }
+    }
+
+    async function launchCopilotBatch() {
+      const urls = lastFinderJobs.map(j => j.apply_link).filter(Boolean);
+      if (urls.length === 0) return;
+      if (!confirm(`Launch Playwright Co-Pilot to step through ${urls.length} filtered job links one by one?`)) return;
+      try {
+        const res = await fetch('/api/copilot/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ urls, company: lastFinderJobs[0]?.company || '' })
+        });
+        const data = await res.json();
+        if (!data.ok) alert(data.error || 'Failed to start batch.');
+        else pollCopilotStatus();
+      } catch {
+        alert('Batch Playwright Co-Pilot requires running on http://localhost:5050.');
+      }
+    }
+
+    let copilotTimer = null;
+    function pollCopilotStatus() {
+      clearInterval(copilotTimer);
+      const pill = document.getElementById('copilot-status-pill');
+      copilotTimer = setInterval(async () => {
+        try {
+          const res = await fetch('/api/copilot/status');
+          const st = await res.json();
+          pill.innerText = `Co-Pilot: ${st.message || st.state}`;
+          if (!st.is_running) clearInterval(copilotTimer);
+        } catch {
+          clearInterval(copilotTimer);
+        }
+      }, 1500);
+    }
+
+    async function toggleProfileModal() {
+      const modal = document.getElementById('modal-profile');
+      const willOpen = modal.classList.contains('hidden');
+      modal.classList.toggle('hidden');
+      if (willOpen) {
+        try {
+          const res = await fetch('/api/copilot/profile');
+          if (!res.ok) throw new Error();
+          const data = await res.json();
+          const p = data.profile || {};
+          for (const key of ['first_name', 'last_name', 'email', 'phone', 'location', 'linkedin', 'github', 'current_company', 'years_experience', 'expected_ctc', 'notice_period', 'require_sponsorship', 'pitch']) {
+            const el = document.getElementById('cp-' + key);
+            if (el && p[key] !== undefined && p[key] !== '') el.value = p[key];
+          }
+          document.getElementById('cp-resume-status').innerText = data.resume_exists
+            ? `Stored: ${data.resume_name}`
+            : 'No resume uploaded yet';
+        } catch {
+          document.getElementById('cp-resume-status').innerText = 'Local server (http://localhost:5050) required for Playwright profile.';
+        }
+      }
+    }
+
+    async function saveCopilotProfile(e) {
+      e.preventDefault();
+      const profile = {};
+      for (const key of ['first_name', 'last_name', 'email', 'phone', 'location', 'linkedin', 'github', 'current_company', 'years_experience', 'expected_ctc', 'notice_period', 'require_sponsorship', 'pitch']) {
+        const el = document.getElementById('cp-' + key);
+        if (el) profile[key] = el.value.trim();
+      }
+      profile.full_name = `${profile.first_name || ''} ${profile.last_name || ''}`.trim();
+
+      const fileInput = document.getElementById('cp-resume-file');
+      let resume_base64 = null;
+      let resume_filename = null;
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        resume_filename = f.name;
+        resume_base64 = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(f);
+        });
+      }
+
+      try {
+        const res = await fetch('/api/copilot/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile, resume_base64, resume_filename })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('cp-save-msg').innerText = 'Profile saved for Playwright!';
+          if (data.resume_exists) {
+            document.getElementById('cp-resume-status').innerText = `Stored: ${data.resume_name}`;
+          }
+          setTimeout(() => { document.getElementById('cp-save-msg').innerText = ''; }, 2500);
+        }
+      } catch {
+        alert('Saving Playwright profile requires the local dashboard at http://localhost:5050.');
+      }
     }
 
     // MARKDOWN MODAL

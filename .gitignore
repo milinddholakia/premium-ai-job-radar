@@ -3,3 +3,7 @@ __pycache__/
 *.log
 .DS_Store
 com.user.premium-ai-job-scanner.plist
+.venv/
+candidate_profile.json
+applied_jobs.json
+uploads/

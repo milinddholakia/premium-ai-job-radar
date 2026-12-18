@@ -9,8 +9,10 @@ Open:
     http://localhost:5050
 """
 
+import base64
 import json
 import os
+import re
 import sys
 import threading
 import subprocess
@@ -24,7 +26,14 @@ BASE_DIR = Path(__file__).resolve().parent
 JOBS_JSON_PATH = BASE_DIR / "jobs.json"
 MD_REPORT_PATH = BASE_DIR / "daily_premium_ai_jobs.md"
 SCANNER_SCRIPT = BASE_DIR / "premium_ai_job_scanner.py"
+COPILOT_SCRIPT = BASE_DIR / "apply_copilot.py"
+PROFILE_PATH = BASE_DIR / "candidate_profile.json"
+APPLIED_PATH = BASE_DIR / "applied_jobs.json"
+COPILOT_STATUS_PATH = BASE_DIR / "copilot_status.json"
+UPLOADS_DIR = BASE_DIR / "uploads"
 SCANNER_LOG = BASE_DIR / "scanner.log"
+
+VENV_PYTHON = BASE_DIR / ".venv" / "bin" / "python"
 
 scan_state = {
     "is_running": False,
@@ -33,6 +42,9 @@ scan_state = {
     "last_exit_code": 0,
     "message": "Idle"
 }
+
+copilot_proc = None
+copilot_lock = threading.Lock()
 
 HTML_DASHBOARD = r"""<!DOCTYPE html>
 <html lang="en" class="dark">
@@ -653,6 +665,20 @@ class DashboardHandler(BaseHTTPRequestHandler):
         # Silence default terminal request spam
         pass
 
+    def read_json_body(self):
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if length <= 0:
+            return {}
+        raw = self.rfile.read(length)
+        return json.loads(raw.decode("utf-8"))
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
     def send_json(self, status_code, data):
         body = json.dumps(data).encode("utf-8")
         self.send_response(status_code)
@@ -716,10 +742,46 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json(200, scan_state)
             return
 
+        if self.path == "/api/copilot/profile":
+            profile = {}
+            if PROFILE_PATH.exists():
+                try:
+                    profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+                except Exception:
+                    profile = {}
+            applied = {}
+            if APPLIED_PATH.exists():
+                try:
+                    applied = json.loads(APPLIED_PATH.read_text(encoding="utf-8"))
+                except Exception:
+                    applied = {}
+            resume_path = (profile.get("resume_path") or "").strip()
+            self.send_json(200, {
+                "profile": profile,
+                "resume_exists": bool(resume_path and Path(resume_path).exists()),
+                "resume_name": Path(resume_path).name if resume_path else "",
+                "applied_jobs": applied,
+            })
+            return
+
+        if self.path == "/api/copilot/status":
+            status = {"state": "idle", "message": "Ready"}
+            if COPILOT_STATUS_PATH.exists():
+                try:
+                    status = json.loads(COPILOT_STATUS_PATH.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+            with copilot_lock:
+                running = copilot_proc is not None and copilot_proc.poll() is None
+            status["is_running"] = running
+            self.send_json(200, status)
+            return
+
         self.send_response(404)
         self.end_headers()
 
     def do_POST(self):
+        global copilot_proc
         if self.path == "/api/scan":
             global scan_state
             if scan_state["is_running"]:
@@ -730,7 +792,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 global scan_state
                 scan_state["is_running"] = True
                 scan_state["started_at"] = datetime.now().isoformat()
-                scan_state["message"] = "Scanning Greenhouse, Ashby, and Lever ATS (direct company portals)..."
+                scan_state["message"] = "Scanning Greenhouse, Ashby, Lever, and Workday ATS..."
                 try:
                     res = subprocess.run(
                         [sys.executable, str(SCANNER_SCRIPT)],
@@ -750,6 +812,91 @@ class DashboardHandler(BaseHTTPRequestHandler):
             th.start()
 
             self.send_json(200, {"status": "started"})
+            return
+
+        if self.path == "/api/find-company":
+            try:
+                body = self.read_json_body()
+                import company_finder
+                res = company_finder.find_company_careers(
+                    query=body.get("query", ""),
+                    keywords=body.get("keywords", ""),
+                    location=body.get("location", ""),
+                    respect_yoe=bool(body.get("respect_yoe", True)),
+                )
+                self.send_json(200, res)
+            except Exception as exc:
+                self.send_json(500, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/copilot/profile":
+            try:
+                body = self.read_json_body()
+                profile = body.get("profile") or {}
+                if PROFILE_PATH.exists():
+                    try:
+                        existing = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+                    except Exception:
+                        existing = {}
+                else:
+                    existing = {}
+
+                merged = {**existing, **profile}
+                resume_b64 = body.get("resume_base64")
+                resume_name = body.get("resume_filename") or "resume.pdf"
+                if resume_b64:
+                    if "," in resume_b64:
+                        resume_b64 = resume_b64.split(",", 1)[1]
+                    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+                    safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", Path(resume_name).name) or "resume.pdf"
+                    target = UPLOADS_DIR / safe_name
+                    target.write_bytes(base64.b64decode(resume_b64))
+                    merged["resume_path"] = str(target)
+
+                PROFILE_PATH.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+                self.send_json(200, {
+                    "ok": True,
+                    "resume_exists": bool(merged.get("resume_path") and Path(merged["resume_path"]).exists()),
+                    "resume_name": Path(merged["resume_path"]).name if merged.get("resume_path") else "",
+                })
+            except Exception as exc:
+                self.send_json(500, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/copilot/apply":
+            try:
+                body = self.read_json_body()
+                urls = body.get("urls") or ([] if not body.get("url") else [body["url"]])
+                urls = [u.strip() for u in urls if isinstance(u, str) and u.strip()]
+                if not urls:
+                    self.send_json(400, {"ok": False, "error": "No job URL provided."})
+                    return
+
+                with copilot_lock:
+                    if copilot_proc is not None and copilot_proc.poll() is None:
+                        self.send_json(200, {
+                            "ok": False,
+                            "status": "already_running",
+                            "error": "Playwright Co-Pilot browser is already open. Finish or close it before starting another session.",
+                        })
+                        return
+
+                    py_bin = str(VENV_PYTHON) if VENV_PYTHON.exists() else sys.executable
+                    cmd = [py_bin, str(COPILOT_SCRIPT)]
+                    for u in urls:
+                        cmd.extend(["--url", u])
+                    if body.get("title"):
+                        cmd.extend(["--title", str(body["title"])])
+                    if body.get("company"):
+                        cmd.extend(["--company", str(body["company"])])
+                    if body.get("source"):
+                        cmd.extend(["--source", str(body["source"])])
+
+                    copilot_proc = subprocess.Popen(cmd, cwd=str(BASE_DIR))
+
+                self.send_json(200, {"ok": True, "status": "started", "count": len(urls)})
+            except Exception as exc:
+                self.send_json(500, {"ok": False, "error": str(exc)})
             return
 
         self.send_response(404)
