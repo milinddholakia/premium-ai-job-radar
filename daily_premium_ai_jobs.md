@@ -1,6 +1,6 @@
 # 🎯 Daily Premium AI Jobs Report
 
-**Scan Date:** Thursday, December 17, 2026 at 09:04 AM IST  
+**Scan Date:** Friday, December 18, 2026 at 01:39 AM IST  
 **Total Listings:** 36  
 **Target Roles:** GenAI Developer · Applied AI Engineer · RAG Architect  
 **Locations:** Mumbai · Bengaluru · Remote (India)  
@@ -34,7 +34,15 @@
 - **Posted:** 2026-12-10
 - 🔗 **[Apply Now](https://job-boards.greenhouse.io/anthropic/jobs/5486776008)**
 
-### 3. Applied AI Engineer
+### 3. Principal Applied AI Engineer, ChatSRE
+- **Company:** OpenAI
+- **Location:** Mountain View, Remote
+- **Compensation:** $385K – $425K • Offers Equity
+- **Source:** Ashby
+- **Posted:** 2026-12-18
+- 🔗 **[Apply Now](https://jobs.ashbyhq.com/openai/e9a498f6-957c-4a46-921f-da7353baeef1/application)**
+
+### 4. Applied AI Engineer
 - **Company:** OpenAI
 - **Location:** Delhi, India, Mumbai, India, Bangalore - Remote
 - **Compensation:** Not disclosed
@@ -42,7 +50,7 @@
 - **Posted:** 2026-12-03
 - 🔗 **[Apply Now](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application)**
 
-### 4. Storage Platform Engineer
+### 5. Storage Platform Engineer
 - **Company:** Supabase
 - **Location:** Remote, Global
 - **Compensation:** Not disclosed
@@ -50,7 +58,7 @@
 - **Posted:** 2026-11-19
 - 🔗 **[Apply Now](https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e/application)**
 
-### 5. Specialist Solutions Architect - AI/ML
+### 6. Specialist Solutions Architect - AI/ML
 - **Company:** Databricks
 - **Location:** Bengaluru, India
 - **Compensation:** Not disclosed
@@ -58,15 +66,15 @@
 - **Posted:** 2026-12-15
 - 🔗 **[Apply Now](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002)**
 
-### 6. Staff Machine Learning Engineer (L4)
+### 7. Staff Machine Learning Engineer (L4)
 - **Company:** Twilio
 - **Location:** Remote - India
 - **Compensation:** Not disclosed
 - **Source:** Greenhouse
-- **Posted:** 2026-12-16
+- **Posted:** 2026-12-17
 - 🔗 **[Apply Now](https://job-boards.greenhouse.io/twilio/jobs/8258593)**
 
-### 7. Principal Data Scientist
+### 8. Principal Data Scientist
 - **Company:** Meesho
 - **Location:** Bangalore, Karnataka
 - **Compensation:** Not disclosed
@@ -82,19 +90,19 @@
 |---|-------|---------|----------|--------------|--------|-------|
 | 1 | Applied AI Architect | OpenAI | Delhi, India, Mumbai, India, Bangalore - Remote | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/openai/28cd6fe2-4096-426b-8b08-52a66458e2c6/application) |
 | 2 | Applied AI Architect, Beneficial Deployment | Anthropic | Bangalore, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/anthropic/jobs/5486776008) |
-| 3 | Applied AI Engineer | OpenAI | Delhi, India, Mumbai, India, Bangalore - Remote | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application) |
-| 4 | Storage Platform Engineer | Supabase | Remote, Global | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e/application) |
-| 5 | Specialist Solutions Architect - AI/ML | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002) |
-| 6 | Staff Machine Learning Engineer (L4) | Twilio | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8258593) |
-| 7 | Principal Data Scientist | Meesho | Bangalore, Karnataka | Not disclosed | Lever | [Apply](https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358/apply) |
-| 8 | Data Scientist III (Team- Valmo) | Meesho | Bangalore, Karnataka | rs, L | Lever | [Apply](https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5/apply) |
-| 9 | Enterprise GTM Lead, Inference and Agentic AI | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/e5145511-6cbd-4168-a5ad-24bc925487db/apply) |
-| 10 | AI Engineer, AI FDE | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8878948002) |
-| 11 | Evergreen - AI Engineer, AI FDE | Databricks | Mumbai, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8878949002) |
-| 12 | Software Engineer, Machine Learning | Glean | Bangalore, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/gleanwork/jobs/4012745005) |
-| 13 | Machine Learning Engineer (L3) | Twilio | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8258587) |
-| 14 | Performance Engineer, Inference | Sarvam AI | Bengaluru, Chennai | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/7d2faba2-21a1-4a8a-aff5-f708a6959195/application) |
-| 15 | Senior AI Enablement Engineer, GTM | Harvey | Remote | $153K – $210.5K • Offers Equ… | Ashby | [Apply](https://jobs.ashbyhq.com/harvey/d61a55d8-2480-40be-928d-e9f476ea76ce/application) |
+| 3 | Principal Applied AI Engineer, ChatSRE | OpenAI | Mountain View, Remote | $385K – $425K • Offers Equit… | Ashby | [Apply](https://jobs.ashbyhq.com/openai/e9a498f6-957c-4a46-921f-da7353baeef1/application) |
+| 4 | Applied AI Engineer | OpenAI | Delhi, India, Mumbai, India, Bangalore - Remote | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a/application) |
+| 5 | Storage Platform Engineer | Supabase | Remote, Global | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e/application) |
+| 6 | Specialist Solutions Architect - AI/ML | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002) |
+| 7 | Staff Machine Learning Engineer (L4) | Twilio | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8258593) |
+| 8 | Principal Data Scientist | Meesho | Bangalore, Karnataka | Not disclosed | Lever | [Apply](https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358/apply) |
+| 9 | Data Scientist III (Team- Valmo) | Meesho | Bangalore, Karnataka | rs, L | Lever | [Apply](https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5/apply) |
+| 10 | Enterprise GTM Lead, Inference and Agentic AI | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/e5145511-6cbd-4168-a5ad-24bc925487db/apply) |
+| 11 | AI Engineer, AI FDE | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8878948002) |
+| 12 | Evergreen - AI Engineer, AI FDE | Databricks | Mumbai, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8878949002) |
+| 13 | Software Engineer, Machine Learning | Glean | Bangalore, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/gleanwork/jobs/4012745005) |
+| 14 | Machine Learning Engineer (L3) | Twilio | Remote - India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/twilio/jobs/8258587) |
+| 15 | Performance Engineer, Inference | Sarvam AI | Bengaluru, Chennai | Not disclosed | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/7d2faba2-21a1-4a8a-aff5-f708a6959195/application) |
 | 16 | Data Scientist III | Meesho | Bangalore, Karnataka | Not disclosed | Lever | [Apply](https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c/apply) |
 | 17 | Manager/Sr. Manager, AI Forward Deployed Engi… | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002) |
 | 18 | Senior ML & AI Technical Solutions Engineer  | Databricks | Bengaluru, India | Not disclosed | Greenhouse | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002) |
@@ -118,4 +126,4 @@
 | 36 | Team Leader-LRM- Chennai | Paytm | Chennai, Tamil Nadu | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/5afeb19c-96d4-4389-b9fd-03781311529a/apply) |
 
 ---
-*Generated by Premium AI Job Scanner v1.0 · 2026-12-17 09:04 IST*
+*Generated by Premium AI Job Scanner v1.0 · 2026-12-18 01:39 IST*

@@ -25,6 +25,18 @@
   },
   {
     "id": 3,
+    "title": "Principal Applied AI Engineer, ChatSRE",
+    "company": "OpenAI",
+    "location": "Mountain View, Remote",
+    "compensation": "$385K \u2013 $425K \u2022 Offers Equity",
+    "source": "Ashby",
+    "apply_link": "https://jobs.ashbyhq.com/openai/e9a498f6-957c-4a46-921f-da7353baeef1/application",
+    "posted_date": "2026-12-18",
+    "quality_score": 34,
+    "description_snippet": "About the Team\n\nWe\u2019re building ChatSRE to replace traditional primary on-call rotations and automatically resolve production incidents. ChatSRE will start investigating before a human is paged, carry "
+  },
+  {
+    "id": 4,
     "title": "Applied AI Engineer",
     "company": "OpenAI",
     "location": "Delhi, India, Mumbai, India, Bangalore - Remote",
@@ -36,7 +48,7 @@
     "description_snippet": "About the Team\n\nOpenAI\u2019s Applied AI Engineering team helps organizations turn frontier AI capabilities into safe, reliable, and high-impact production systems. We work with customer executives, produc"
   },
   {
-    "id": 4,
+    "id": 5,
     "title": "Storage Platform Engineer",
     "company": "Supabase",
     "location": "Remote, Global",
@@ -48,7 +60,7 @@
     "description_snippet": "ABOUT SUPABASE\n\nSupabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, a"
   },
   {
-    "id": 5,
+    "id": 6,
     "title": "Specialist Solutions Architect - AI/ML",
     "company": "Databricks",
     "location": "Bengaluru, India",
@@ -60,19 +72,19 @@
     "description_snippet": "&lt;p data-pm-slice=&quot;1 1 []&quot;&gt;FEQ327R299&lt;/p&gt; &lt;p&gt;As an AI/ML Specialist Solutions Architect (SSA), you will be the trusted technical ML &amp;amp; AI expert to both Databricks cu"
   },
   {
-    "id": 6,
+    "id": 7,
     "title": "Staff Machine Learning Engineer (L4)",
     "company": "Twilio",
     "location": "Remote - India",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-    "posted_date": "2026-12-16",
+    "posted_date": "2026-12-17",
     "quality_score": 16,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 7,
+    "id": 8,
     "title": "Principal Data Scientist",
     "company": "Meesho",
     "location": "Bangalore, Karnataka",
@@ -84,7 +96,7 @@
     "description_snippet": "About the Team\n\u00a0\nOur Data Science team is the Avengers to Meesho\u2019s S.H.I.E.L.D \ud83d\udee1\ufe0f. And why not? We are the ones who assemble during the toughest challenges and devise creative solutions, building inte"
   },
   {
-    "id": 8,
+    "id": 9,
     "title": "Data Scientist III (Team- Valmo)",
     "company": "Meesho",
     "location": "Bangalore, Karnataka",
@@ -96,7 +108,7 @@
     "description_snippet": "About us\nMeesho - Every story here begins with a spark of ambition and a touch of entrepreneurial magic. We're not just a platform \u2014 we're your partner in transforming dreams into reality.\nOur Mission"
   },
   {
-    "id": 9,
+    "id": 10,
     "title": "Enterprise GTM Lead, Inference and Agentic AI",
     "company": "Paytm",
     "location": "Noida, Uttar Pradesh",
@@ -108,7 +120,7 @@
     "description_snippet": "\n\nAbout Paytm\n\nPaytm is a pioneer of digital payments in India, serving over 450 million consumers and 45 million merchants across payments, financial services, and commerce. Over the years, Paytm has"
   },
   {
-    "id": 10,
+    "id": 11,
     "title": "AI Engineer, AI FDE",
     "company": "Databricks",
     "location": "Bengaluru, India",
@@ -120,7 +132,7 @@
     "description_snippet": "&lt;p&gt;&lt;strong&gt;CSQ326R35&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Mission&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;The Machine Learning (ML) Practice team is a highly specialized customer-faci"
   },
   {
-    "id": 11,
+    "id": 12,
     "title": "Evergreen - AI Engineer, AI FDE",
     "company": "Databricks",
     "location": "Mumbai, India",
@@ -132,7 +144,7 @@
     "description_snippet": "&lt;p&gt;&lt;strong&gt;CSQ326R35&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;AI Engineer - FDE (Forward Deployed Engineer)&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Mission&lt;/strong&gt;&lt"
   },
   {
-    "id": 12,
+    "id": 13,
     "title": "Software Engineer, Machine Learning",
     "company": "Glean",
     "location": "Bangalore, India",
@@ -144,19 +156,19 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;div&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; color: rgb(0, 0, 0); font-size: 12pt;&quot;&gt;&lt;strong&gt;About Glean:&lt;/stro"
   },
   {
-    "id": 13,
+    "id": 14,
     "title": "Machine Learning Engineer (L3)",
     "company": "Twilio",
     "location": "Remote - India",
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-    "posted_date": "2026-12-16",
+    "posted_date": "2026-12-17",
     "quality_score": 11,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
   {
-    "id": 14,
+    "id": 15,
     "title": "Performance Engineer, Inference",
     "company": "Sarvam AI",
     "location": "Bengaluru, Chennai",
@@ -166,18 +178,6 @@
     "posted_date": "2026-08-10",
     "quality_score": 11,
     "description_snippet": "PERFORMANCE ENGINEER, INFERENCE\n\nPart of Sarvam's Performance Engineering team. We are hiring two specialized performance roles - Inference (this posting) and Kernels (companion posting). They are a v"
-  },
-  {
-    "id": 15,
-    "title": "Senior AI Enablement Engineer, GTM",
-    "company": "Harvey",
-    "location": "Remote",
-    "compensation": "$153K \u2013 $210.5K \u2022 Offers Equity \u2022 Offers Bonus",
-    "source": "Ashby",
-    "apply_link": "https://jobs.ashbyhq.com/harvey/d61a55d8-2480-40be-928d-e9f476ea76ce/application",
-    "posted_date": "2026-11-16",
-    "quality_score": 11,
-    "description_snippet": "WHY HARVEY\n\nAt Harvey, we\u2019re transforming how legal and professional services operate. By combining frontier agentic AI, an enterprise-grade platform, and deep domain expertise, we\u2019re reshaping how cr"
   },
   {
     "id": 16,
