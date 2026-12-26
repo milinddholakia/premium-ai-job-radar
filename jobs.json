@@ -247,7 +247,7 @@
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-    "posted_date": "2026-12-24",
+    "posted_date": "2026-12-25",
     "quality_score": 16,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
@@ -283,7 +283,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://visa.wd5.myworkdayjobs.com/Visa/job/IN---Bengaluru-India/Staff-Data-Scientist_REF090422W-2",
-    "posted_date": "Posted 3 Days Ago",
+    "posted_date": "Posted 4 Days Ago",
     "quality_score": 16,
     "description_snippet": ""
   },
@@ -523,7 +523,7 @@
     "compensation": "Not disclosed",
     "source": "Greenhouse",
     "apply_link": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-    "posted_date": "2026-12-24",
+    "posted_date": "2026-12-25",
     "quality_score": 11,
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Who we are&amp;nbsp;&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;At Twilio, we\u2019re shaping the future of communications, all from the comfort of "
   },
@@ -787,7 +787,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://visa.wd5.myworkdayjobs.com/Visa/job/IN---Bengaluru-India/Staff-SW-Engineer--Software-Engineering---Mainframe-Skill--6-yrs_REF091927W",
-    "posted_date": "Posted 3 Days Ago",
+    "posted_date": "Posted 4 Days Ago",
     "quality_score": 8,
     "description_snippet": ""
   },
@@ -811,7 +811,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-AI-CAD-Tool-Development-Engineer_JR2032216-1",
-    "posted_date": "Posted Yesterday",
+    "posted_date": "Posted 2 Days Ago",
     "quality_score": 8,
     "description_snippet": ""
   },
@@ -829,18 +829,6 @@
   },
   {
     "id": 70,
-    "title": "Machine Learning Engineer",
-    "company": "Workday",
-    "location": "IND.Pune",
-    "compensation": "Not disclosed",
-    "source": "Workday",
-    "apply_link": "https://workday.wd5.myworkdayjobs.com/Workday/job/INDPune/Machine-Learning-Engineer_JR-0111307-1",
-    "posted_date": "2026-12-08",
-    "quality_score": 8,
-    "description_snippet": "Your work days are brighter here. We\u2019re obsessed with making hard work pay off, for our people, our customers, and the world around us. As a Fortune 500 company and a leading AI platform for managing "
-  },
-  {
-    "id": 71,
     "title": "Enterprise Sales Specialist, Document AI",
     "company": "Sarvam AI",
     "location": "Bengaluru",
@@ -852,7 +840,7 @@
     "description_snippet": "ABOUT SARVAM\n\nSarvam is building the bedrock of Sovereign AI for India. The company is developing India's full-stack sovereign AI platform, building across research, models, infrastructure and applica"
   },
   {
-    "id": 72,
+    "id": 71,
     "title": "Senior Software Engineer, AI Framework Integrations",
     "company": "MongoDB",
     "location": "Gurugram",
@@ -864,7 +852,7 @@
     "description_snippet": "&lt;p&gt;AI frameworks like LangChain, LlamaIndex, and n8n are quickly becoming the default way developers build with AI \u2014 and MongoDB wants to be the data platform that shows up everywhere they build"
   },
   {
-    "id": 73,
+    "id": 72,
     "title": "Lead Engineer - Full Stack (AI)",
     "company": "Zenoti",
     "location": "Hyderabad, Telangana, India",
@@ -876,7 +864,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Zenoti provides an all-in-one, cloud-based software solution for the beauty and wellness industry. Our solution allows users to seamlessly manage ev"
   },
   {
-    "id": 74,
+    "id": 73,
     "title": "Lead Product Manager(SaaS + AI)",
     "company": "Zenoti",
     "location": "Hyderabad, Telangana, India",
@@ -888,7 +876,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Zenoti provides an all-in-one, cloud-based software solution for the beauty and wellness industry. Our solution allows users to seamlessly manage ev"
   },
   {
-    "id": 75,
+    "id": 74,
     "title": "Senior Software Engineer - .NET + AI",
     "company": "Zenoti",
     "location": "Hyderabad, Telangana, India",
@@ -900,7 +888,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Zenoti provides an all-in-one, cloud-based software solution for the beauty and wellness industry. Our solution allows users to seamlessly manage ev"
   },
   {
-    "id": 76,
+    "id": 75,
     "title": "Senior Software Engineer - Python, Data Engineering, AI",
     "company": "Zenoti",
     "location": "Hyderabad, Telangana, India",
@@ -912,7 +900,7 @@
     "description_snippet": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Zenoti provides an all-in-one, cloud-based software solution for the beauty and wellness industry. Our solution allows users to seamlessly manage ev"
   },
   {
-    "id": 77,
+    "id": 76,
     "title": "Lead Security Engineer (Data Protection)- PML",
     "company": "Paytm",
     "location": "Noida, Uttar Pradesh",
@@ -924,7 +912,7 @@
     "description_snippet": "About Us:\nPaytm is India\u2019s largest digital payments and financial services platform, leading the mobile QR revolution. We power millions of businesses and individuals, and we\u2019re building scalable, res"
   },
   {
-    "id": 78,
+    "id": 77,
     "title": "Team Leader-LRM- Chennai",
     "company": "Paytm",
     "location": "Chennai, Tamil Nadu",
@@ -936,7 +924,7 @@
     "description_snippet": "About Us:\nPaytm is India's leading mobile payments and financial services distribution company. Pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small busines"
   },
   {
-    "id": 79,
+    "id": 78,
     "title": "Lead Product Manager (AI)-1",
     "company": "Mastercard",
     "location": "Pune, India",
@@ -948,31 +936,31 @@
     "description_snippet": "About Mastercard Mastercard is a trusted partner for the world\u2019s economies. Across payments, we build, power and secure solutions that move value\u2014from money and data to insights and digital assets, at"
   },
   {
-    "id": 80,
+    "id": 79,
     "title": "Senior AI Product Ops",
     "company": "Mastercard",
     "location": "Pune, India",
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Senior-AI-Product-Ops_R-291924-1",
-    "posted_date": "Posted 17 Days Ago",
+    "posted_date": "Posted 18 Days Ago",
     "quality_score": 5,
     "description_snippet": ""
   },
   {
-    "id": 81,
+    "id": 80,
     "title": "Lead AI Ops Engineer",
     "company": "Mastercard",
     "location": "Gurgaon, India",
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Gurgaon-India/Lead-AI-Ops-Engineer_R-292569-1",
-    "posted_date": "Posted 17 Days Ago",
+    "posted_date": "Posted 18 Days Ago",
     "quality_score": 5,
     "description_snippet": ""
   },
   {
-    "id": 82,
+    "id": 81,
     "title": "Senior AI Platform Engineer",
     "company": "NVIDIA",
     "location": "India, Pune",
@@ -984,7 +972,7 @@
     "description_snippet": "NVIDIA pioneers computer graphics, gaming, AI, and accelerated computing. We are looking for a Senior AI &amp; Agent Platform Engineer with strong AI and software engineering experience to join our te"
   },
   {
-    "id": 83,
+    "id": 82,
     "title": "Senior Salesforce AI Developer",
     "company": "NVIDIA",
     "location": "India, Pune",
@@ -996,7 +984,7 @@
     "description_snippet": "We\u2019re looking for a Senior Salesforce AI Developer to join our team and help build a secure, scalable, and intelligent Salesforce platform. You\u2019ll design and develop autonomous agents, reusable AI ski"
   },
   {
-    "id": 84,
+    "id": 83,
     "title": "Senior System Software Engineer - Local AI",
     "company": "NVIDIA",
     "location": "India, Pune",
@@ -1008,19 +996,19 @@
     "description_snippet": ""
   },
   {
-    "id": 85,
+    "id": 84,
     "title": "Senior Software Engineer, AI Infrastructure Solutions",
     "company": "NVIDIA",
     "location": "India, Pune",
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-Software-Engineer--AI-Infrastructure-Solutions_JR2029182",
-    "posted_date": "Posted 22 Days Ago",
+    "posted_date": "Posted 23 Days Ago",
     "quality_score": 5,
     "description_snippet": ""
   },
   {
-    "id": 86,
+    "id": 85,
     "title": "Senior Specialist, Platform Analytics AI ( Python and AWS)",
     "company": "Novartis",
     "location": "Hyderabad (Office)",
@@ -1032,7 +1020,7 @@
     "description_snippet": "Job Description Summary The Senior Specialist, Analytics AI role is responsible for the design, development, automation, and operational support of enterprise AI, GenAI, and MLOps platform capabilitie"
   },
   {
-    "id": 87,
+    "id": 86,
     "title": "Senior Manager, Global QMS AI & Automation",
     "company": "Novartis",
     "location": "Barcelona Gran V\u00eda, Hyderabad (Office)",
@@ -1044,7 +1032,7 @@
     "description_snippet": "Salary Range: \u20ac58,700.00 - \u20ac109,100.00 Job Description Summary #LI-Hybrid Primary Location: Barcelona, Spain Other Locations: Hyderabad, India What if you could help shape the future of quality throug"
   },
   {
-    "id": 88,
+    "id": 87,
     "title": "AI Partnership Lead \u2013 IT Procurement",
     "company": "Novartis",
     "location": "Hyderabad (Office)",
@@ -1056,7 +1044,7 @@
     "description_snippet": "Job Description Summary To Lead the strategic partnership between IT Procurement, DD&amp;IT AI PMO, Enterprise AI Office, Business AI Transformation Offices and Business Procurement, ensuring that AI "
   },
   {
-    "id": 89,
+    "id": 88,
     "title": "Senior Specialist - Campaign Operations",
     "company": "Sanofi",
     "location": "Hyderabad",

@@ -1,7 +1,7 @@
 # 🎯 Daily Premium AI Jobs Report
 
-**Scan Date:** Friday, December 25, 2026 at 02:43 AM IST  
-**Total Listings:** 89  
+**Scan Date:** Saturday, December 26, 2026 at 02:31 AM IST  
+**Total Listings:** 88  
 **Target Roles:** GenAI Developer · Applied AI Engineer · RAG Architect  
 **Locations:** Mumbai · Bengaluru · Remote (India)  
 **Experience:** 7–9 years max (Strictly excludes 10+ YOE) · ₹50 LPA+ target  
@@ -15,7 +15,7 @@
 | Ashby | 17 |
 | Greenhouse | 18 |
 | Lever | 7 |
-| Workday | 47 |
+| Workday | 46 |
 
 ## ⭐ Top Picks (highest relevance)
 
@@ -214,26 +214,25 @@
 | 67 | Senior Technical Customer Program Manager - A… | NVIDIA | India, Mumbai, India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Mumbai/Senior-Technical-Customer-Program-Manager---AI-Datacenter_JR2029902) |
 | 68 | Senior AI CAD Tool Development Engineer | NVIDIA | India, Bengaluru | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-AI-CAD-Tool-Development-Engineer_JR2032216-1) |
 | 69 | Manager, Clinical Data Scientist, Clinical Da… | Pfizer | India - Chennai | Not disclosed | Workday | [Apply](https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/job/India---Chennai/Manager--Clinical-Data-Scientist--Clinical-Data-Sciences_4969085) |
-| 70 | Machine Learning Engineer | Workday | IND.Pune | Not disclosed | Workday | [Apply](https://workday.wd5.myworkdayjobs.com/Workday/job/INDPune/Machine-Learning-Engineer_JR-0111307-1) |
-| 71 | Enterprise Sales Specialist, Document AI | Sarvam AI | Bengaluru | rs, l | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/bb8bcab4-3981-4b0b-b03f-100fb3d52c31/application) |
-| 72 | Senior Software Engineer, AI Framework Integr… | MongoDB | Gurugram | Not disclosed | Greenhouse | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8107301) |
-| 73 | Lead Engineer - Full Stack (AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7825552003) |
-| 74 | Lead Product Manager(SaaS + AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7806709003) |
-| 75 | Senior Software Engineer - .NET + AI | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004504003) |
-| 76 | Senior Software Engineer - Python, Data Engin… | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004516003) |
-| 77 | Lead Security Engineer (Data Protection)- PML | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/1b0de79c-1e07-4719-8afc-e0a3d117753e/apply) |
-| 78 | Team Leader-LRM- Chennai | Paytm | Chennai, Tamil Nadu | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/5afeb19c-96d4-4389-b9fd-03781311529a/apply) |
-| 79 | Lead Product Manager (AI)-1 | Mastercard | Pune, India | Not disclosed | Workday | [Apply](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Lead-Product-Manager--AI--1_R-292456) |
-| 80 | Senior AI Product Ops | Mastercard | Pune, India | Not disclosed | Workday | [Apply](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Senior-AI-Product-Ops_R-291924-1) |
-| 81 | Lead AI Ops Engineer | Mastercard | Gurgaon, India | Not disclosed | Workday | [Apply](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Gurgaon-India/Lead-AI-Ops-Engineer_R-292569-1) |
-| 82 | Senior AI Platform Engineer | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-AI-Platform-Engineer_JR2030590) |
-| 83 | Senior Salesforce AI Developer | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-Salesforce-AI-Developer_JR2030059) |
-| 84 | Senior System Software Engineer - Local AI | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/System-Software-Engineer---Local-AI_JR2024810) |
-| 85 | Senior Software Engineer, AI Infrastructure S… | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-Software-Engineer--AI-Infrastructure-Solutions_JR2029182) |
-| 86 | Senior Specialist, Platform Analytics AI ( Py… | Novartis | Hyderabad (Office) | Not disclosed | Workday | [Apply](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers/job/Hyderabad-Office/Senior-Specialist--Platform-Analytics-AI---Python-and-AWS-_REQ-10086856) |
-| 87 | Senior Manager, Global QMS AI & Automation | Novartis | Barcelona Gran Vía, Hyderabad (Office) | Not disclosed | Workday | [Apply](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers/job/Barcelona-Gran-Va/Senior-Manager--Global-QMS-AI---Automation_REQ-10094218-1) |
-| 88 | AI Partnership Lead – IT Procurement | Novartis | Hyderabad (Office) | Not disclosed | Workday | [Apply](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers/job/Hyderabad-Office/AI-Partnership-Lead---IT-Procurement_REQ-10090819-1) |
-| 89 | Senior Specialist - Campaign Operations | Sanofi | Hyderabad | Not disclosed | Workday | [Apply](https://sanofi.wd3.myworkdayjobs.com/SanofiCareers/job/Hyderabad/Senior-Specialist---Campaign-Operations_R2881174) |
+| 70 | Enterprise Sales Specialist, Document AI | Sarvam AI | Bengaluru | rs, l | Ashby | [Apply](https://jobs.ashbyhq.com/sarvam/bb8bcab4-3981-4b0b-b03f-100fb3d52c31/application) |
+| 71 | Senior Software Engineer, AI Framework Integr… | MongoDB | Gurugram | Not disclosed | Greenhouse | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8107301) |
+| 72 | Lead Engineer - Full Stack (AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7825552003) |
+| 73 | Lead Product Manager(SaaS + AI) | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/7806709003) |
+| 74 | Senior Software Engineer - .NET + AI | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004504003) |
+| 75 | Senior Software Engineer - Python, Data Engin… | Zenoti | Hyderabad, Telangana, India | Not disclosed | Greenhouse | [Apply](https://job-boards.greenhouse.io/zenoti/jobs/8004516003) |
+| 76 | Lead Security Engineer (Data Protection)- PML | Paytm | Noida, Uttar Pradesh | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/1b0de79c-1e07-4719-8afc-e0a3d117753e/apply) |
+| 77 | Team Leader-LRM- Chennai | Paytm | Chennai, Tamil Nadu | Not disclosed | Lever | [Apply](https://jobs.lever.co/paytm/5afeb19c-96d4-4389-b9fd-03781311529a/apply) |
+| 78 | Lead Product Manager (AI)-1 | Mastercard | Pune, India | Not disclosed | Workday | [Apply](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Lead-Product-Manager--AI--1_R-292456) |
+| 79 | Senior AI Product Ops | Mastercard | Pune, India | Not disclosed | Workday | [Apply](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Senior-AI-Product-Ops_R-291924-1) |
+| 80 | Lead AI Ops Engineer | Mastercard | Gurgaon, India | Not disclosed | Workday | [Apply](https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Gurgaon-India/Lead-AI-Ops-Engineer_R-292569-1) |
+| 81 | Senior AI Platform Engineer | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-AI-Platform-Engineer_JR2030590) |
+| 82 | Senior Salesforce AI Developer | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-Salesforce-AI-Developer_JR2030059) |
+| 83 | Senior System Software Engineer - Local AI | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/System-Software-Engineer---Local-AI_JR2024810) |
+| 84 | Senior Software Engineer, AI Infrastructure S… | NVIDIA | India, Pune | Not disclosed | Workday | [Apply](https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-Software-Engineer--AI-Infrastructure-Solutions_JR2029182) |
+| 85 | Senior Specialist, Platform Analytics AI ( Py… | Novartis | Hyderabad (Office) | Not disclosed | Workday | [Apply](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers/job/Hyderabad-Office/Senior-Specialist--Platform-Analytics-AI---Python-and-AWS-_REQ-10086856) |
+| 86 | Senior Manager, Global QMS AI & Automation | Novartis | Barcelona Gran Vía, Hyderabad (Office) | Not disclosed | Workday | [Apply](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers/job/Barcelona-Gran-Va/Senior-Manager--Global-QMS-AI---Automation_REQ-10094218-1) |
+| 87 | AI Partnership Lead – IT Procurement | Novartis | Hyderabad (Office) | Not disclosed | Workday | [Apply](https://novartis.wd3.myworkdayjobs.com/Novartis_Careers/job/Hyderabad-Office/AI-Partnership-Lead---IT-Procurement_REQ-10090819-1) |
+| 88 | Senior Specialist - Campaign Operations | Sanofi | Hyderabad | Not disclosed | Workday | [Apply](https://sanofi.wd3.myworkdayjobs.com/SanofiCareers/job/Hyderabad/Senior-Specialist---Campaign-Operations_R2881174) |
 
 ---
-*Generated by Premium AI Job Scanner v1.0 · 2026-12-25 02:43 IST*
+*Generated by Premium AI Job Scanner v1.0 · 2026-12-26 02:31 IST*
