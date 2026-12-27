@@ -283,24 +283,12 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://visa.wd5.myworkdayjobs.com/Visa/job/IN---Bengaluru-India/Staff-Data-Scientist_REF090422W-2",
-    "posted_date": "Posted 4 Days Ago",
+    "posted_date": "Posted 5 Days Ago",
     "quality_score": 16,
     "description_snippet": ""
   },
   {
     "id": 25,
-    "title": "Staff Machine Learning Engineer, Fraud (Crypto & Debit Card)",
-    "company": "PayPal",
-    "location": "Bangalore, Karnataka, India, Chennai, Tamil Nadu, India",
-    "compensation": "Not disclosed",
-    "source": "Workday",
-    "apply_link": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Staff-Machine-Learning-Engineer--Fraud--Crypto---Debit-Card-_R0139151",
-    "posted_date": "2026-12-17",
-    "quality_score": 16,
-    "description_snippet": "The Company PayPal has been revolutionizing commerce globally for more than 25 years. Creating innovative experiences that make moving money, selling, and shopping simple, personalized, and secure, Pa"
-  },
-  {
-    "id": 26,
     "title": "Sr Data Scientist",
     "company": "PayPal",
     "location": "Bangalore, Karnataka, India, Chennai, Tamil Nadu, India",
@@ -308,6 +296,18 @@
     "source": "Workday",
     "apply_link": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Sr-Data-Scientist_R0139212-1",
     "posted_date": "2026-12-14",
+    "quality_score": 16,
+    "description_snippet": "The Company PayPal has been revolutionizing commerce globally for more than 25 years. Creating innovative experiences that make moving money, selling, and shopping simple, personalized, and secure, Pa"
+  },
+  {
+    "id": 26,
+    "title": "Staff Machine Learning Engineer, Fraud (Crypto & Debit Card)",
+    "company": "PayPal",
+    "location": "Bangalore, Karnataka, India, Chennai, Tamil Nadu, India",
+    "compensation": "Not disclosed",
+    "source": "Workday",
+    "apply_link": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Staff-Machine-Learning-Engineer--Fraud--Crypto---Debit-Card-_R0139151",
+    "posted_date": "2026-12-17",
     "quality_score": 16,
     "description_snippet": "The Company PayPal has been revolutionizing commerce globally for more than 25 years. Creating innovative experiences that make moving money, selling, and shopping simple, personalized, and secure, Pa"
   },
@@ -787,7 +787,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://visa.wd5.myworkdayjobs.com/Visa/job/IN---Bengaluru-India/Staff-SW-Engineer--Software-Engineering---Mainframe-Skill--6-yrs_REF091927W",
-    "posted_date": "Posted 4 Days Ago",
+    "posted_date": "Posted 5 Days Ago",
     "quality_score": 8,
     "description_snippet": ""
   },
@@ -811,7 +811,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-AI-CAD-Tool-Development-Engineer_JR2032216-1",
-    "posted_date": "Posted 2 Days Ago",
+    "posted_date": "Posted 3 Days Ago",
     "quality_score": 8,
     "description_snippet": ""
   },
@@ -943,7 +943,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Senior-AI-Product-Ops_R-291924-1",
-    "posted_date": "Posted 18 Days Ago",
+    "posted_date": "Posted 19 Days Ago",
     "quality_score": 5,
     "description_snippet": ""
   },
@@ -955,7 +955,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Gurgaon-India/Lead-AI-Ops-Engineer_R-292569-1",
-    "posted_date": "Posted 18 Days Ago",
+    "posted_date": "Posted 19 Days Ago",
     "quality_score": 5,
     "description_snippet": ""
   },
@@ -1003,7 +1003,7 @@
     "compensation": "Not disclosed",
     "source": "Workday",
     "apply_link": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Pune/Senior-Software-Engineer--AI-Infrastructure-Solutions_JR2029182",
-    "posted_date": "Posted 23 Days Ago",
+    "posted_date": "Posted 24 Days Ago",
     "quality_score": 5,
     "description_snippet": ""
   },
